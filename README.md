@@ -41,7 +41,7 @@ Built on top of upstream [LearnHarness](https://github.com/amosblomqvist/learnha
 ## Quick Start (Compile & Run in Web Mode)
 
 ```bash
-git clone <your-repo-url> chalk-and-sky
+git clone https://github.com/same-lame-name/chalk-and-sky.git
 cd chalk-and-sky
 
 npm ci
@@ -192,6 +192,7 @@ src/core/        Pure browser-safe domain logic, contracts, mastery/DAG/layout/t
 src/agent/       Stateless per-turn agents, L0–L3 prompt engine, 27 core tools, subagents, provider bridges
 src/server/      Composition root, turn orchestration, compaction, corpus compiler, embeddings, plugin host
 src/store/       SQLite WAL (v13) engine, FTS5 indexes, Float16 vectors, content-addressed blob store
+docs/            Living vision, system architecture, and Beta-1 SOTA rumination & architect plans
 electron/        Hardened Electron 44 desktop wrapper, IPC, menus, auto-updater, security helpers
 plugins/         Built-in plugin sources (drawing-pad, rich-code-blocks, coding-questions + Labs)
 scripts/         Build, packaging, SDK sync, smoke verification, test runner, and eval harness

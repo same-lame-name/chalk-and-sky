@@ -1,6 +1,6 @@
 # Drawing Pad
 
-A trusted-local Brain Workbench classroom instrument for drawing over read-only question references.
+A trusted-local Chalk & Sky classroom instrument for drawing over read-only question references.
 Requires the public [session-view context](../../docs/plugin-view-context.md),
 [scoped action shortcuts](../../docs/plugin-authoring.md#action-shortcuts), surfaces
 and learner-submission interception APIs. A version number alone does not establish

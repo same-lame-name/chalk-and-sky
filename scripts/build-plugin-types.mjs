@@ -122,7 +122,7 @@ export function emitPluginTypesToTemp(root = DEFAULT_ROOT) {
 		);
 		fs.writeFileSync(
 			path.join(stage, "README.md"),
-			"# Brain Workbench plugin API v1 — local types\n\nGenerated from the public `src/core/` contracts. Type-only imports; no runtime exports.\nRun `npm run plugins:sync-sdk` from the repository root to refresh all plugin `.sdk/` directories, or `npm run plugins:api-ref` to regenerate Markdown API docs in `dist/plugin-api/`.\nSupply the peer dependencies declared in `package.json` when typechecking. This is not a published npm package.\n",
+			"# Chalk & Sky plugin API v1 — local types\n\nGenerated from the public `src/core/` contracts. Type-only imports; no runtime exports.\nRun `npm run plugins:sync-sdk` from the repository root to refresh all plugin `.sdk/` directories, or `npm run plugins:api-ref` to regenerate Markdown API docs in `dist/plugin-api/`.\nSupply the peer dependencies declared in `package.json` when typechecking. This is not a published npm package.\n",
 		);
 		return stage;
 	} catch (error) {

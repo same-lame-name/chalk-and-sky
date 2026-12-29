@@ -1,6 +1,6 @@
 # Coding questions
 
-A Brain Workbench plugin for **teaching questions and coding practice**, with a syntax-colored
+A Chalk & Sky plugin for **teaching questions and coding practice**, with a syntax-colored
 code editor, optional starter code, committed Markdown model solutions, and agent-written
 tests that run automatically on submission. The agent reviews the exact code, separate
 thinking, and recorded test observations. Practice allows repeated attempts; only the

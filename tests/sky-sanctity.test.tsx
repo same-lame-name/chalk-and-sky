@@ -8,7 +8,7 @@ import { after, describe, it } from "node:test";
 import { createRoot } from "react-dom/client";
 import { parseHTML } from "linkedom";
 
-// Isolate data/auth BEFORE importing config.ts or stores so tests never touch brainworkbench/data/.
+// Isolate data/auth BEFORE importing config.ts or stores so tests never touch data/.
 const suiteTempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "lh-sky-sanctity-"));
 process.env.LH_DATA_DIR = path.join(suiteTempRoot, "data");
 process.env.LH_AUTH_FILE = path.join(suiteTempRoot, "auth.json");

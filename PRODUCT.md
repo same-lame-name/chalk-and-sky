@@ -41,9 +41,9 @@ A **source-grounded, open-domain, two-loop mastery tutor**:
 
 ## Evidence on Hand
 
-- Living product philosophy and 11 classroom principles: `../vision.md`.
-- Living technical architecture and 4-layer import law: `../architecture.md`.
-- Consolidated master specification: `../curriculum-adoption-plan.md`.
+- Living product philosophy and 11 classroom principles: `docs/vision.md`.
+- Living technical architecture and 4-layer import law: `docs/architecture.md`.
+- Beta-1 SOTA forensic audit & hardening brief: `docs/ruminations/polish-beta-1-sota-ruminations.md`.
 - Working Paper/Chalk CSS token system (`app/styles/tokens.css`, `src/core/themes.ts`) and motion contract (`src/core/motion-contract.ts`).
 
 ## Product Principles

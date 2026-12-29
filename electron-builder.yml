@@ -64,5 +64,6 @@ nsis:
   createDesktopShortcut: true
   createStartMenuShortcut: true
   shortcutName: Chalk & Sky
+  uninstallDisplayName: Chalk & Sky
   installerIcon: build/icon.ico
   uninstallerIcon: build/icon.ico

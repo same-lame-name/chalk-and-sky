@@ -3,10 +3,10 @@
  * Provenance Banner (`scripts/eval/config-auth.ts`, `IMP-0b`).
  *
  * Zero invented config formats — uses Chalk & Sky's exact two standard files:
- *  - `brainworkbench/.eval/auth.json`     (or `--auth-file <path>`)
- *  - `brainworkbench/.eval/settings.json` (or `--settings-file <path>`)
+ *  - `.eval/auth.json`     (or `--auth-file <path>`)
+ *  - `.eval/settings.json` (or `--settings-file <path>`)
  *
- * Simply copy-paste `auth.json` and `settings.json` from AppData into `brainworkbench/.eval/`
+ * Simply copy-paste `auth.json` and `settings.json` from AppData into `.eval/`
  * (gitignored) and tweak model slots whenever you want.
  */
 
@@ -51,7 +51,7 @@ export function resolveEvalAuthPath(explicitAuthFile?: string): ResolvedEvalAuth
 	return { kind: "repo-default", resolvedPath: AUTH_FILE, exists: fs.existsSync(AUTH_FILE) };
 }
 
-/** Load and sanitize an optional `settings.json` from `--settings-file` or `brainworkbench/.eval/settings.json`. */
+/** Load and sanitize an optional `settings.json` from `--settings-file` or `.eval/settings.json`. */
 export function loadEvalSettingsFile(explicitSettingsFile?: string): ResolvedEvalSettingsSource {
 	const kind: "cli-flag" | "eval-dir" | "none" = explicitSettingsFile
 		? "cli-flag"
@@ -87,7 +87,7 @@ export interface AppliedAuthFileResult {
 
 /**
  * Deterministically load an auth JSON file (`--auth-file` or `.eval/auth.json`),
- * clearing any default repo `brainworkbench/auth.json` fill-gap keys first while
+ * clearing any default repo `auth.json` fill-gap keys first while
  * strictly preserving real shell environment variables (env-wins precedence).
  */
 export function applyExplicitAuthFile(authFilePath: string): AppliedAuthFileResult {

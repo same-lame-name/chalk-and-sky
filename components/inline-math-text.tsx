@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Centralized inline rich-text & LaTeX renderer for every inline surface across
- * Brain Workbench (Sky node names, relation chips, search results, practice
+ * Chalk & Sky (Sky node names, relation chips, search results, practice
  * summaries, learner messages, thinking notes, quoted passages, plan titles).
  *
  * Follows the centralized classroom typography contract controlled by Settings

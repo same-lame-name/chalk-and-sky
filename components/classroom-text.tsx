@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { compactReferenceMarkers } from "@/src/core";
 
 /**
- * Canonical content-text rendering primitive for Brain Workbench (host AND plugins).
+ * Canonical content-text rendering primitive for Chalk & Sky (host AND plugins).
  *
  * Every surface that displays teacher prose, learner answers, Sky ideas,
  * citations, practice statements, or plugin content routes through this single

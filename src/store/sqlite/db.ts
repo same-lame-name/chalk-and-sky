@@ -1,5 +1,5 @@
 /**
- * SQLite WAL database lifecycle for Brain Workbench (`<LH_DATA_DIR>/workbench.db`).
+ * SQLite WAL database lifecycle for Chalk & Sky (`<LH_DATA_DIR>/workbench.db`).
  *
  * Uses Node.js's built-in `node:sqlite` (`DatabaseSync`) — natively available
  * in both Node 24+ and Electron 44 (`ELECTRON_RUN_AS_NODE=1`) with zero native

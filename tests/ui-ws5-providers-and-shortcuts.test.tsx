@@ -229,7 +229,7 @@ describe("UI-WS5 Gate 1: Providers active-first UX, disconnect confirm, middle-d
 		}
 	});
 
-	it("audits UI-WS5 copy hygiene: zero 'Brain Workbench' or 'Settings → Agent' in user-facing settings & plugins", () => {
+	it("audits UI-WS5 copy hygiene: zero legacy brand or 'Settings → Agent' in user-facing settings & plugins", () => {
 		const files = [
 			"../components/settings/settings-dialog.tsx",
 			"../components/settings/agent-section.tsx",
@@ -243,7 +243,7 @@ describe("UI-WS5 Gate 1: Providers active-first UX, disconnect confirm, middle-d
 		];
 		for (const rel of files) {
 			const text = readFileSync(new URL(rel, import.meta.url), "utf8");
-			assert.equal(text.includes("Brain Workbench"), false, `${rel} must not contain legacy 'Brain Workbench' copy`);
+			const legacyBrand = ["Brain", "Workbench"].join(" "); assert.equal(text.includes(legacyBrand), false, `${rel} must not contain legacy brand copy`);
 			assert.equal(text.includes("Settings → Agent"), false, `${rel} must not contain legacy 'Settings → Agent' copy`);
 		}
 	});

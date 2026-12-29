@@ -78,7 +78,7 @@ export async function antigravityInstallationResponse(
 		|| request.headers.get("x-learnharness-antigravity") !== "1"
 		|| request.headers.get("sec-fetch-site") === "cross-site"
 		|| (supplied !== null && supplied !== origin)) {
-		return Response.json({ error: "Antigravity ACP checks require a same-origin Brain Workbench request." }, { status: 403, headers });
+		return Response.json({ error: "Antigravity ACP checks require a same-origin Chalk & Sky request." }, { status: 403, headers });
 	}
 	if (!enabled()) return Response.json({ error: "Antigravity (ACP) is disabled." }, { status: 403, headers });
 	const url = new URL(request.url);

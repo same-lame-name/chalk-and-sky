@@ -4,7 +4,7 @@ import * as os from "node:os";
 import * as path from "node:path";
 import { after, describe, it } from "node:test";
 
-// Isolate data/auth BEFORE dynamically importing config.ts or stores so tests never touch brainworkbench/data/.
+// Isolate data/auth BEFORE dynamically importing config.ts or stores so tests never touch data/.
 const suiteTempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "lh-sky-sanctity-p1-"));
 process.env.LH_DATA_DIR = path.join(suiteTempRoot, "data");
 process.env.LH_AUTH_FILE = path.join(suiteTempRoot, "auth.json");

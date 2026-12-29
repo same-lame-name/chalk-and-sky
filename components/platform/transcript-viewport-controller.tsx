@@ -68,7 +68,7 @@ const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayout
 /**
  * Single Imperative Transcript Viewport Controller (Initiative 18).
  *
- * The ONLY module in `brainworkbench` permitted to read/write transcript
+ * The ONLY module in `chalk-and-sky` permitted to read/write transcript
  * `scrollTop`, attach `ResizeObserver` to transcript content, or manage
  * programmatic scroll glides.
  */

@@ -2,13 +2,13 @@
 
 **Document Role:** Master Forensic Rumination & Solution-Architect Accountability Brief  
 **Date:** 2026-12-29  
-**Application:** **Chalk & Sky** (repository folder `brainworkbench/`, legacy name *Brain Workbench*, forked from LearnHarness)  
-**Frozen Baseline Anchor:** Branch `polish-beta-1-sota` @ `HEAD 6923abc` · `package.json v1.0.0-beta` · SQLite WAL `workbench.db v13`  
+**Application:** **Chalk & Sky** (standalone repository `chalk-and-sky`, `https://github.com/same-lame-name/chalk-and-sky`, forked from LearnHarness)  
+**Frozen Baseline Anchor:** Standalone `chalk-and-sky` repository (`main`, `package.json v1.0.0-beta`, SQLite WAL `workbench.db v13`)  
 **Solution Architect Prompts:** [`polish-beta-1-sota-prompts.md`](./polish-beta-1-sota-prompts.md) *(8 copy-paste prompts: 7 parallel Track Architects `A`–`G` + 1 sequential Chief Weave & Synthesis Architect)*  
 **Primary Empirical Evidence:**
-1. Direct read-only source audit across **1,052 production/script files (~251k LOC)** + **670 test files (~159k LOC)** in `brainworkbench/`.
-2. Live multi-week dogfooding database in `adhoc/data-smoke/workbench.db` (`20.1 MB` + `4.4 MB` WAL, updated `2026-12-29 14:03` on **v13**) cross-referenced against `adhoc/data-smoke-v13` (`2026-12-28 21:24`) and historical migrated data (Dec 6–26).
-3. Prior architectural & quality canon: `ruminations/vision.md`, `ruminations/architecture.md`, `brainworkbench/PRODUCT.md`, `brainworkbench/DESIGN.md`, `ruminations/code_quality_analysis.md`, `ruminations/prompt-harness-sota-ruminations-v2.md`, and `ruminations/curricula-state-machine-SOTA-ruminations.md`.
+1. Direct read-only source audit across **1,052 production/script files (~251k LOC)** + **670 test files (~159k LOC)** at the repository root.
+2. Sanitized live multi-week Beta-1 dogfooding database in `smoke-data/workbench.db` (`18.93 MB` vacuumed SQLite **v13**, distilled from the `20.1 MB + 4.4 MB WAL` dogfooding corpus updated `2026-12-29 14:03` spanning historical migrated versions from Dec 6–29).
+3. Prior architectural & quality canon: `docs/vision.md`, `docs/architecture.md`, `PRODUCT.md`, `DESIGN.md`, `docs/ruminations/code-quality-analysis.md`, and prior prompt/state-machine SOTA design baselines.
 
 **Scope Freeze Law:** **New product requirements and net-new features are completely frozen.** Previously anticipated expansions (`flashcards`, `competitive-arena`) remain explicitly **benched** behind Developer Mode Labs (audited here strictly where they leak security, packaging, or UI-copy risk into the core product). Our sole objective is hardening and elevating every existing cog—and the weave binding them—to **battle-tested, industry state-of-the-art (SOTA) engineering craftsmanship** before a single bell or whistle is ever added.
 
@@ -16,7 +16,7 @@
 > This document is a **forensic rumination, NOT a prescriptive technical solution**. It profiles the entire application at Beta-1 freeze, exposes every explicit and implicit cheque Chalk & Sky writes to its learners, audits every cog against industry SOTA standards, and surfaces directional **nudges** informed by whole-app vision.  
 >
 > **Your obligation as Cog Architect:**  
-> 1. **Verify independently** — re-check every `file:line` claim and query `adhoc/data-smoke` (read-only on a copy) yourself; hunt for flaws we still missed.  
+> 1. **Verify independently** — re-check every `file:line` claim and query `smoke-data/` (read-only on a copy) yourself; hunt for flaws we still missed.  
 > 2. **Do not treat Nudges as specs** — nudges express *what the whole app desires*, not an itch to rubber-stamp. Challenge every nudge from first principles and bring battle-tested industry patterns to your cog.  
 > 3. **Account for every cheque** — you are held accountable for responding explicitly to every broken promise, second-class seam, and Accountability Question under your cog(s).  
 > 4. **Honor the Weave (`CW`)** — never locally optimize a cog in a way that violates Chalk & Sky's epistemic honesty, Quiet Study Desk calm, zero-gamification voice, 4-layer hexagonal import law, or `prompt-sota-ready` / `curricula-state-machine-sota` invariants.
@@ -35,7 +35,7 @@ Every cog (`C01`–`C22`) and the Weave (`CW`) is scored on two independent axes
 | **4.0 – 5.9** | **Fragile / Contradicted Contract** | Broken explicit promises, phantom UI controls, systemic cross-layer contradictions, or P0 bugs / security leaks. |
 | **< 4.0** | **Stub / Unshippable** | Fundamentally incomplete for target platforms or core promise. |
 
-* **Confidence (`%`):** Reflects **evidence density**, not optimism. `90–95%` means directly verified in both `HEAD 6923abc` source *and* live `adhoc/data-smoke` usage; `80–89%` means verified in source with partial live runtime exposure; `< 80%` explicitly flags paths with zero live dogfooding in `adhoc/data-smoke` (e.g., Skip Challenge, timed Spaced Revisits, Free Recall `explain`, Claude Code live runs).
+* **Confidence (`%`):** Reflects **evidence density**, not optimism. `90–95%` means directly verified in both `main` (`v1.0.0-beta`) source *and* live `smoke-data/` usage; `80–89%` means verified in source with partial live runtime exposure; `< 80%` explicitly flags paths with zero live dogfooding in `smoke-data/` (e.g., Skip Challenge, timed Spaced Revisits, Free Recall `explain`, Claude Code live runs).
 
 ---
 
@@ -55,10 +55,10 @@ That promise breaks into two interlocking loops held inside one calm physical su
 
 To get from upstream LearnHarness `v0.6` to a working Beta-1 with Curricula, Unified Materials, Living Sky, Semantic Search, Desktop Packaging, and 3 Core Plugins across 30+ rapid waves (`UI-WS1..6`, `P-WS1..6`, `CS-WS1..5`), the engineering strategy was necessarily **top-down**: *keep the cross-room weave strong enough to walk a learner through a real study sitting end-to-end.*
 
-That top-down approach succeeded brilliantly in proving the product's soul—a 6-hour real dogfooding session on *Questions on Weighing* and *Dynamic Programming* genuinely felt like sitting across from a great teacher. **Yet top-down weaving is inherently myopic**, and five structural pathologies of top-down development are now plainly visible across the codebase at `HEAD 6923abc`:
+That top-down approach succeeded brilliantly in proving the product's soul—a 6-hour real dogfooding session on *Questions on Weighing* and *Dynamic Programming* genuinely felt like sitting across from a great teacher. **Yet top-down weaving is inherently myopic**, and five structural pathologies of top-down development are now plainly visible across the codebase at `main` (`v1.0.0-beta`):
 
 1. **Phantom & Contradicted Cheques ("The Left Hand Promises What the Right Hand Refuses"):**  
-   Because features were stitched top-down across rooms, one cog frequently writes a promise that another cog silently voids. Examples verified on `HEAD 6923abc`:
+   Because features were stitched top-down across rooms, one cog frequently writes a promise that another cog silently voids. Examples verified on `main` (`v1.0.0-beta`):
    - `turn-error-banner.tsx:253` instructs the learner *"Context limit reached — tidy room memory or switch models"*, yet **no manual compaction button or API route exists anywhere**.
    - Practice's TopBar renders `<SkySyncPill>` promising *"Chart breakthroughs from this sitting into your Sky anytime"*, yet `practice.writesToSky = false` causes Sky's Chain Table to **hide Practice-born chains**, `coverage.ts` to **ignore problems/solutions/verdicts**, and `DeleteSessionDialog` to **block cascade deletion while claiming "Your Sky is untouched."**
    - `Settings → Your Sky` offers a master `graph.enabled` OFF switch that **leaks across 10 live surfaces** (Home, `/chat/new`, Rail, `/knowledge`, Notes Import, `Ctrl+K`, SQLite evidence sync, embeddings rebuild, keyboard shortcut, and non-`inert` Settings sliders).
@@ -72,11 +72,11 @@ That top-down approach succeeded brilliantly in proving the product's soul—a 6
 5. **Industry-Solved Cogs Still Hand-Rolled Below SOTA:**  
    Almost every individual cog—Markdown/LaTeX parsing, vector search & pagination, canvas spatial indexing, browser history & scroll restoration, spaced repetition (FSRS/FIRe), context compaction, desktop packaging/signing/uninstallation, subprocess sandboxing—is a **solved industry problem** with battle-tested patterns. Bringing each cog up to industry SOTA from the bottom up will multiply the power of Chalk & Sky's unique Weave without adding a single new feature.
 
-### 1.3 Empirical Ground Truth: `adhoc/data-smoke` (`workbench.db v13`, Dec 29) Forensics
+### 1.3 Empirical Ground Truth: `smoke-data/` (`workbench.db v13`, Dec 29) Forensics
 
-Querying an immutable copy of `adhoc/data-smoke/workbench.db` (`2026-12-29 14:03` — containing live **v13** sessions run *after* `CS-WS1..5`) against `adhoc/data-smoke-v13` (`2026-12-28 21:24`) and older migrated runs (Dec 6–26) reveals exact empirical realities that static code reading alone misses:
+Querying an immutable copy of `smoke-data/workbench.db` (`2026-12-29 14:03` — containing live **v13** sessions run *after* `CS-WS1..5`) against prior v13 baseline snapshots (`2026-12-28 21:24`) and older migrated runs (Dec 6–26) reveals exact empirical realities that static code reading alone misses:
 
-| Empirical Dimension | Measured Truth in `adhoc/data-smoke` (v13) | Epoch & Architectural Meaning |
+| Empirical Dimension | Measured Truth in `smoke-data/` (v13) | Epoch & Architectural Meaning |
 |---|---|---|
 | **Database Footprint** | `26` chats (`1,296` messages, `14` heavy tool details), `6` curricula (`86` units, `133` curriculum problems), `5` corpus sources (`1,344` chunks, `3` compiled dossiers, `292` extracted problems, `7` vision pages), `117` live Sky stars (`127` append-only node lines, `67` unique chains, `1` alias), `204` `sky_node_evidence`, `1,547` Float16 vectors (`768d`, `google:gemini-embedding-001`), `61` PNG blobs (`21.42 MB`, `0` disk/DB mismatch), `23` side threads (`128` msgs), `5` jobs. | Real multi-week scale, already exercising folders (`118` files / `1,158` chunks), scanned PDFs (`5` vision pages), 89-page books (`155` chunks), and long 100+ turn lessons. |
 | **v13 Leap Confirmed (Dec 29 DP & Weighing Unit 2)** | New Dec 29 curriculum **`Dynamic Programming from First Principles (CF ≤ 2000)`** (`curr_my7pqimz_22de42ec`): **`47/47` problems corpus-bound** (`0` blank labels) vs. Dec 28 Weighing (`0/18` bound) and Dec 25 Mechanics (`24` blank labels). Weighing PDF `ext_probs` now has `40/40` `page_start > 1` (v13 fixed `page_start = 1`). Weighing Unit 2 (`chat_my856ul0` + `chat_my86urjk`) cleanly reached `solid` (`2/6 solid`, `revisit_due_at` set to `2027-01-01`). | Proves v12→v13 state machine & corpus compiler upgrades landed real quality jumps—**and** highlights which failures still persist *on* v13. |
@@ -175,7 +175,7 @@ flowchart TD
 | **`C19`** | F | Auto-Titler | **5.7 / 10** | 90% | ChatGPT / Claude / Linear | **Architect Turn-1 auto-titler dead** (`deriveCurriculumTitle` locks it); image-only stash corruption + silent abandonment; multi-step `firstReply` truncation; manual rename wastes tokens |
 | **`C20`** | G | Plugin Platform (`v1`) & Core 3 Extensions (+ Benched Containment) | **5.9 / 10** | 90% | VS Code / Obsidian / Excalidraw | `drawing-pad` first-stroke `load-draft` race + silent discard + TS error; `rich-code-blocks` kills WASM worker on syntax error + no disk cache; `coding-questions` OFF by default + unsandboxed; **benched `competitive-arena` leaks `process.env` BYOK keys & still ships** |
 | **`C21`** | G | Persistence, Performance, Code Architecture & Maintainability | **7.4 / 10** | 93% | Linear / Local-First SQLite Apps | **63-file component import cycle** (178 flat root components); `getChatForView` 2–3× full deserialization on tail/SSR/stats/Discuss; 45 files ≥800 LOC; `plugins/` excluded from `tsc`/CI; untyped `electron/*.cjs`; Windows `killServer` tree leak |
-| **`C22`** | G | Desktop Distribution, App Icons, Installer/Uninstaller, Security & Git Public | **4.9 / 10** | 95% | Obsidian / VS Code / Notion Desktop | Windows-only unsigned installer; **no `publish:` block permanently disables `electron-updater`**; uninstaller silently leaves `%APPDATA%` + plaintext `auth.json`; missing `.icns`/Linux/favicon/Tray; missing `THIRD-PARTY.md`; stale `README.md`; `"Brain Workbench"` 403 strings |
+| **`C22`** | G | Desktop Distribution, App Icons, Installer/Uninstaller, Security & Git Public | **4.9 / 10** | 95% | Obsidian / VS Code / Notion Desktop | Windows-only unsigned installer; **no `publish:` block permanently disables `electron-updater`**; uninstaller silently leaves `%APPDATA%` + plaintext `auth.json`; missing `.icns`/Linux/favicon/Tray; missing `THIRD-PARTY.md`; stale `README.md`; `"Chalk & Sky"` 403 strings |
 | **`CW`** | All | **The Chalk & Sky Weave (Product Moat Cog)** | **7.7 / 10** | 88% | Category-Defining Craft | Exceptional epistemic soul & inner-loop feel, undermined at cross-cog seams (Practice→Sky, Sky-off leaks, cosmetic Confidence, invisible Sky mastery, dark Spaced Rep, second-class Home/Free-Recall) |
 
 *Aggregate Mean across 22 Independent Cogs: **`6.47 / 10`** (Median: **`6.65 / 10`**) — vs. **`7.7 / 10`** for the Top-Down Weave.*  
@@ -190,12 +190,12 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
 ### Track A — Visual Craft, Design System, Rendering & Input Instruments
 
 #### Cog `C01` — Visual Calm, Theme Engine & Design System (`Ink, Chalk & Paper`)
-- **Footprint & Actors:** `app/styles/{tokens,typography,motion,exhibits,classroom}.css`, `src/core/{themes,typography,motion-contract}.ts`, `src/server/theme-boot.ts`, `app/layout.tsx`, `brainworkbench/DESIGN.md`, `brainworkbench/PRODUCT.md`, `components/ui/{hint,tooltip,button,stable-label}.tsx`, `components/host-dialog.tsx`, `components/menu-shell.tsx`.
+- **Footprint & Actors:** `app/styles/{tokens,typography,motion,exhibits,classroom}.css`, `src/core/{themes,typography,motion-contract}.ts`, `src/server/theme-boot.ts`, `app/layout.tsx`, `DESIGN.md`, `PRODUCT.md`, `components/ui/{hint,tooltip,button,stable-label}.tsx`, `components/host-dialog.tsx`, `components/menu-shell.tsx`.
 - **Explicit & Implicit Cheques:**
   1. *Zero jank, zero layout shift:* Paper ↔ Chalk switches, hover states, buttons, conditional chrome, and text zoom never disturb calm reading (`0.00px` theme shift, zero FOUC/FOUT).
   2. *One soil, one potter:* No second-class surfaces, no native browser `<select>` or raw `title=` tooltips, consistent `cursor-pointer` on enabled triggers, consistent `1.75` icon stroke, portal-and-WCO-safe overlays.
   3. *Ink, Chalk & Paper identity:* Warm daylight Paper default (`#f7f4ec`), evening Chalk (`#1d211f`), OKLCH student `--ink` guaranteed distinct from grading marks (`--tick`, `--miss`, `--caution`), five intentional font voices (`Literata`, `Google Sans`, `Google Sans Flex`, `JetBrains Mono`, `Shantell Sans`).
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc`):**
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`)):**
   - *Genuine strengths:* Frame-0 SSR boot (`readThemeBoot`) eliminates FOUC/FOUT; Paper↔Chalk prose leading and tracking are strictly identical (`typography.ts:95, 207`); `deriveInk()` enforces `>=40°` OKLCH hue separation from grading colors (`themes.ts:342-353`); zero raw `<select>` elements remain across `app/` and `components/`; global Lucide stroke pinned to `1.75` (`tokens.css:278-281`).
   - *Verified seams:*
     1. **20+ native HTML `title=` attributes** survive across `components/` (`composer-actions.tsx:82` leaking raw LaTeX from `pick.statement`, `attachment-tray.tsx:134,164,177,220`, `session-find.tsx:266,270,274`, `plugin-workbench-surface.tsx:479,531,543,566`, `chat-header.tsx:260`, `activity-dock.tsx:462,543,562,583`, `citation-chip.tsx:81`, `file-path-chip.tsx:45,61`, `chain-table-row.tsx:225,267`, `sky-import-panel.tsx:217,345,446`, `demo-card.tsx:463`, `custom-endpoint-editor.tsx:477`, `model-menu.tsx:100`, `md-blocks.tsx:597`, `malformed-question.tsx:17`, `queued-steers.tsx:28`, `source-folder-tree.tsx:93`), causing unstyled OS hover tooltips that violate `DESIGN.md`.
@@ -220,7 +220,7 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
   1. *Markdown & LaTeX everywhere:* Every content surface—teacher prose, student turns, thinking notes, Practice cards, Side-Chat, Sky cards/chains, Curricula Folio/Syllabus/StepSheet/ContextCard, Global Search snippets, Citation Peeks, and Plugins—renders Markdown, KaTeX math, and code cleanly and consistently.
   2. *Zero-CLS Exhibits & Silky Streaming:* Exhibits reserve geometry on frame 0 (`<ExhibitStage>`), expand cleanly in `<AssetFocusStage>`, export standalone SVGs faithfully, and stream prose smoothly without KaTeX/Shiki remount cliffs.
   3. *Voice integrity:* Student prose stays strictly in `--ink`; Teacher prose stays in `--chalk`; inline code stays optically distinct (`--lh-ink-code`).
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc`):**
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`)):**
   - *Genuine strengths:* `<ExhibitStage>` zero-CLS height bands, `<AssetFocusStage>` unified pan-zoom/export/dark-adapted HTML demo shell, synchronous SSR-safe Pele+Temml Mermaid rendering, and `useSmoothStream` (~26Hz phrase pour with bounded 650ms LaTeX/link holdback) are genuinely near-SOTA.
   - *Verified broken cheques (Root Cause: Two Divergent Parsers — `InlineRichText` vs. `Streamdown` / `HostMarkdown`):*
     1. **Student `--ink` broken on `**bold**` and `*italic*` (`inline-math-text.tsx:169-214`):** `InlineRichText` attaches inline `style={{ color: "var(--lh-ink-strong, inherit)" }}` / `--lh-ink-italic`, which overrides `typography.css:202-207` (`.lh-student :where(strong,b,em,i) { color: inherit }`). Main-board student turns (`chat-transcript.tsx:314`), thinking notes (`thinking-block.tsx:105`), and answered free-text (`answered-card.tsx:424`) snap bold/italic words back to **Teacher black/chalk**.
@@ -248,7 +248,7 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
   1. *Bolted universal composer instrument:* Identical Row-2 geometry `[Left] <flex-1> [Mic ← expands left] [Attach] [Draw] [Send]` across Home, `/chat/new`, Lessons, Practice, Curricula Discuss, Question/Practice Docks, and Side-Chat.
   2. *Honest voice dictation:* Real AudioWorklet RMS meter, Deepgram WebSocket STT scoped per destination, zero text loss on flush timeout, clean `Esc` cancellation.
   3. *Calm SOTA keyboard ergonomics (NOT Vim):* Predictable desktop shortcuts, leaf-first `Esc`, focus restoration, zero surprising hijack of normal typing or modal focus.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc`):**
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`)):**
   - *Genuine strengths:* `InteractionLayers` leaf-first `Esc` architecture, `VoiceMicControl` destination scoping + Deepgram flush-timeout text retention (`VOICE.mic.flushTimeoutKeep`), and zero-drift leftward mic expansion are thoughtfully built.
   - *Verified broken cheques & seams:*
     1. **False keyboard hint on EVERY model selector in the entire app (`session-controls-popover.tsx:427-432`):** Hardcodes `"Mod+K model · Shift+Tab thinking"`! `Mod+K` actually opens **Global Search**, `Shift+Tab` is browser reverse focus navigation (`isReservedCoreShortcutBinding("shift+tab") === true`), and both `open-model-picker` and `cycle-thinking` are **unbound by default**.
@@ -279,7 +279,7 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
   1. *Calm, welcoming front door:* Personalized greeting, resume strip (latest curriculum/lesson + at most 1 revisit cue), subtle ambient Sky starfield backdrop.
   2. *Zero-friction 3-path launch:* `[Curriculum | Lesson | Practice]` mode switch, model selector (`strong` vs `curricula` slot), Home composer, Pick-ideas-from-Sky selector, Mic, File selector, and Draw on Home—all matching in-room first-class quality.
   3. *Zero lost drafts:* Opening prompts, sketches, attachments, and Sky picks hand off cleanly into the newly created room on frame 0.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc`):**
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`)):**
   - *Verified second-class gaps & broken cheques:*
     1. **Enter-at-rest silently abandons staged drafts (`home.tsx:241-257`):** Pressing `Enter` outside the textarea clicks `[data-pick-back-up]` unless `setupOpen || chainSelectOpen || activePicks.length > 0`. It **ignores `topicRef.current.trim()`, `attachments.hasReadyItems`, and `dictation.active`**—so drag-dropping a PDF/image or finishing a Drawing Pad sketch on Home and hitting `Enter` navigates away and **discards staged work**!
     2. **Home & `/chat/new` attachments are second-class (`home.tsx:491`, `new-session.tsx:591` vs `chat-dock-section.tsx:480-484`):** Neither passes `onPreview` or `onAnnotate` to `<AttachmentDraftProvider>`. Clicking a staged image/sketch on Home does nothing, and no Annotate trigger exists.
@@ -306,7 +306,7 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
 - **Explicit & Implicit Cheques:**
   1. *Unified desktop-grade navigation:* Predictable Back/Forward (`← →`, `Alt+←/→`, macOS swipe, mouse buttons) with context-aware titles, scroll restoration, deleted-room tombstones, dirty-edit protection, and honest deep links.
   2. *Serene room loading:* Immediate intent registration (`< 16ms`), zero layout flashes, one unified calm loader/curtain handoff—never double-animating or stranding the user under a stuck overlay.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc`):**
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`)):**
   - *Verified broken cheques & structural defects:*
     1. **Capture-phase click 8-second lockout trap (`navigation-pending.tsx:45-61, 73`):** `document.addEventListener("click", onClick, true)` fires in CAPTURE phase *before* React bubble-phase handlers can call `e.preventDefault()`. Any React-intercepted `<a href>` arms `RoomPendingOverlay`, blanking the entire stage with `"Opening the room…"` for **`8,000ms`** (`ROOM_TRANSITION_STALE_MS`).
     2. **Browser history desync & broken scroll restoration (`navigation-history.tsx:354-359, 414-441`):**
@@ -337,7 +337,7 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
   2. *Silky open/close motion:* Inline push on desktop (`>=960px`), overlay drawer below `960px`, persisted resize width, zero border overhang or text reflow.
   3. *Fast local filtering & rich sidebar QoL:* Search distinct from `Ctrl+K`, rename/delete/export/move, O(viewport) virtualization for large histories.
   4. *Unified Notebooks & Namespaces:* Coherent organization across Lessons, Practice, Curricula, and Sky without trapping or hiding rooms.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc`):**
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`)):**
   - *Genuine strengths:* Synchronized desktop width-push glide (`300ms`/`240ms`, `contain: layout style paint`), `lastActiveSheetRef` close-glide preservation, persisted resize width, and `WindowedSessionList` (`O(viewport)` DOM past 60 sessions) work smoothly.
   - *Verified broken cheques & seams:*
     1. **Touchscreen accessibility bug (`sidebar-session-row.tsx:197`):** `SessionRow`'s `⋯` button uses `opacity-0 group-hover:opacity-100` **without** `[@media(hover:none)]:opacity-100` and **without** a `44×44px` (`size-11`) coarse tap target (unlike `CurriculumSidebarRow` and `NotebookGroup`). On touch devices, session actions are invisible!
@@ -362,7 +362,7 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
 - **Explicit & Implicit Cheques:**
   1. *Restrained, honest knob surface:* Safe defaults up front, full control when asked; every visible knob is truthful, wired end-to-end, and visually legible.
   2. *Toggle promises are kept everywhere:* When a learner turns off Your Sky, a tool (`research`/`demo`/`visual`), semantic search scopes, or a plugin, that feature genuinely stops running, stops mutating data, and stops leaking UI/prompts across the entire app.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc`):**
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`)):**
   - *Complete 8-Tab Inventory:* `Classroom` (Appearance, Teacher, Curricula, Your Sky [incl. 22 Sky map display sliders + Semantic Search]) + `System` (Rooms & Extensions, Providers, Keyboard, General) — totaling ~75+ user-facing knobs (22 in Sky physics alone!).
   - *Verified Broken Toggle Promises (Smoking Guns):*
     1. **`graph.enabled === false` (Your Sky OFF) leaks across 10 surfaces:**
@@ -404,9 +404,9 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
   1. *Zero-jank structured classroom:* Single-owner 16×5 viewport FSM, zero-CLS exhibits, WAAPI dock morph, `"One Sheet, One Place"` verdict landing, 2-law fold disclosure, seamless CodeMirror re-parenting (`coding_question`/`coding_problem`), calm `LessonClosureCard`.
   2. *Metacognitive & multimodal learner expression:* **Confidence Meter** (`ChalkConfidenceScale`), **Add a note to your thinking** (text + voice + images + sketches), and first-class **Free Recall (`explain`/`recall`)** alongside **Quiz (`quiz`/`probe`)**.
   3. *Add to Sky:* Transparent token-progress pill (`SkySyncPill`) with auto-threshold charting, manual flush, spotlight link, and clean deletion cascade.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc` + `adhoc/data-smoke`):**
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`) + `smoke-data/`):**
   - *Genuine strengths:* `TranscriptViewportController`, append-only `buildTurnTimeline`, `<BoardActivityRow>` (`0.00px` parity), WAAPI `dock-morph`, imperative CodeMirror re-parenting, and Lesson → Sky extraction pipeline (SHA-256 coverage watermarks + atomic delete cascade) are high-craft engineering.
-  - *Empirical usage truth (`adhoc/data-smoke`, 26 real sittings):*
+  - *Empirical usage truth (`smoke-data/`, 26 real sittings):*
     - Learners used **Confidence Meter on `95 / 120` quizzes (`79%`!)** (`100%`: 62, `90%`: 16, `70%`: 9, `50%`: 3, `30%`: 5) and **"Add a note to your thinking" on `49 / 120` quizzes (`41%`!)**, plus **`54` visual images/sketches**.
     - Conversely: **`0` Free Recall (`explain`/`recall`) calls** and **`0` `coding_problem` calls** (5 `coding_question`) occurred across all 26 sessions!
   - *Verified broken cheques & second-class seams:*
@@ -434,8 +434,8 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
 - **Explicit & Implicit Cheques:**
   1. *Spoiler-sealed margin dialogue:* Highlight any passage to `Cite` into your reply or `Ask` a margin helper without derailing the lesson, leaking open answers/solutions, or mutating React DOM (`CSS.highlights`).
   2. *Live, clickable cross-app citations:* `[sky:<id>]`, `[chat:<id>#msg]`, `[source:<id>#pN]`, and `[note:<id>]` resolve human labels, survive accidental model backticking, and open calm non-navigating Peek lenses.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc` + `adhoc/data-smoke`):**
-  - *Empirical usage:* `23` side threads (`128` side messages) in `adhoc/data-smoke`; Dec 29 v13 Lesson `chat_my856ul0` still produced `3` backticked citations (confirming minted inline-code unwrapping is actively load-bearing).
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`) + `smoke-data/`):**
+  - *Empirical usage:* `23` side threads (`128` side messages) in `smoke-data/`; Dec 29 v13 Lesson `chat_my856ul0` still produced `3` backticked citations (confirming minted inline-code unwrapping is actively load-bearing).
   - *Genuine strengths:* Zero-DOM-mutation `CSS.highlights`, deterministic spoiler sealing (`buildSideAnchorBlockText`, `stripFutureOpenMarkers`), `<10ms` local FTS5 grounding (`side-chat-grounding.ts`), minted opaque-ID citation unwrapping, and neighbor-walkable `SkyReferencePeek` are genuinely distinctive craft.
   - *Verified broken cheques & seams:*
     1. **Broken `[note:<id>]` citation kind (`remark-citations.ts`, `md-blocks.tsx:487,589`, `markdown-reference-context.tsx:167-172`):** Parses `[note:...]`, renders a `StickyNoteIcon` button with tooltip `"Preview note"`, and on click **unconditionally fails with `"This study note isn't available in this view."`** (Study Notes are not shipped in Beta-1!).
@@ -461,7 +461,7 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
   1. *Honest cold-retrieval training:* Problem posed on board with sealed `modelSolution`, progressive hint ladder (`R0–R5`), live Curriculum Step Agenda, honest `ConcludeCard` verdict + verbatim solution reveal, clean `EndOfSittingCard` handoff.
   2. *Smart banked-problem focus:* Clicking a banked problem in StepSheet or PracticeAgenda launches or resumes focused practice cleanly.
   3. *Explicit `Practice → Add to Sky` contract:* Practice's TopBar mounts `<SkySyncPill>` promising *"Practice sittings add stars only when you ask. Chart breakthroughs from this sitting into your Sky anytime."*
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc` + `adhoc/data-smoke`):**
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`) + `smoke-data/`):**
   - *Genuine strengths:* `ProblemCard` + `IntersectionObserver` slim sticky dock + verbatim committed `modelSolution` + `PracticeGate` + `PracticeAgendaPanel` + curriculum-aware `EndOfSittingCard` (`CS-WS3`) work crisply on v13 (verified in Dec 29 Weighing Unit 2 `chat_my86urjk`).
   - *Verified P0 Broken Cheque — The 6-Layer `Practice → Add to Sky` Split-Brain Contradiction:*
     1. **TopBar & API explicitly promise and run extraction:** `ChatHeader` (`chat-header.tsx:474`) mounts `<SkySyncPill>`, `SkySyncPill` (`sky-sync-pill.tsx:79,346-355`) explicitly advertises manual charting for Practice, and `POST /api/graph/coverage/extract` (`route.ts:9,40`) explicitly permits `practice` and writes stars/chains into SQLite!
@@ -494,9 +494,9 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
   1. *True DAG clarity in two views:* **Folio** (visual spatial roadmap with single elevated `FolioDeskSlip`, transitive-reduced Bezier connectors, hover lineage) and **Syllabus** (compact scan-first Oxford TOC), seamlessly toggleable.
   2. *Safe iterative Path authoring & Discuss:* Centered-then-Split Draft Studio, full-map preview before activation, Ghost Patch diff preview, persistent `curriculum_revisions` history, live delta-synced Discuss room (`?tab=discuss`).
   3. *Complete Step Inspection (`StepSheet`):* Live objectives, misconceptions, clickable banked problems, walkable `Builds on`/`Unlocks`, Sky stars, and Past Sittings tallies.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc` + `adhoc/data-smoke`):**
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`) + `smoke-data/`):**
   - *Genuine strengths:* Pure deterministic `computeCurriculumFolioLayout` with transitive reduction & ego-graph lineage, `"One Desk Slip"` focus hierarchy, Ghost Patch with Jaccard objective reconciliation (`>= 0.65`), live reactive `UnitRoomSnapshot` (`CS-WS2`), and KV-cache-safe `curriculum-delta` watermarks are legitimately original engineering.
-  - *Empirical truth (`adhoc/data-smoke` Dec 29 v13):* `curr_my7pqimz_22de42ec` (*Dynamic Programming*, 12 units) achieved **`47/47` corpus-bound problems** with `0` blank labels — **yet** in `chat_my7pqimy_2db5bb6a` (73 msgs), updating all 12 units forced the Architect to call **`curriculum_inspect` 11 times sequentially in ONE turn (`seq 48–68`, burning `345,267` `cacheReadTokens`)**, and at `seq 36` the Architect erred attempting `curriculum_propose_draft` on an already-active curriculum!
+  - *Empirical truth (`smoke-data/` Dec 29 v13):* `curr_my7pqimz_22de42ec` (*Dynamic Programming*, 12 units) achieved **`47/47` corpus-bound problems** with `0` blank labels — **yet** in `chat_my7pqimy_2db5bb6a` (73 msgs), updating all 12 units forced the Architect to call **`curriculum_inspect` 11 times sequentially in ONE turn (`seq 48–68`, burning `345,267` `cacheReadTokens`)**, and at `seq 36` the Architect erred attempting `curriculum_propose_draft` on an already-active curriculum!
   - *Verified broken cheques & seams:*
     1. **Cross-chapter DAG edges vanish on the focal card (`folio-connectors.tsx:46-70`, `curriculum-atlas-primitives.tsx:664-777, 860-877`):** `FolioChapterConnectors` drops all inter-chapter edges; cross-chapter dependencies appear ONLY as tiny hover chips (capped at `.slice(0, 2)`) on secondary `FolioStepCard`s, and **`FolioDeskSlip` (the single most prominent step on screen!) NEVER renders `crossChapterPrereqs` or `crossChapterUnlocks` at all**.
     2. **Root parallel tier drops `"Take in any order"` (`curriculum-atlas.tsx:148`):** Gated on `tIdx > 0 && tier.isParallel`, so chapters starting with parallel root steps omit the cue. `folio-connectors.tsx:177` silently drops edges where `y2 <= y1 + 2`.
@@ -523,9 +523,9 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
   1. *Tamper-resistant epistemic mastery:* Cold-retrieval Practice or zero-hint Skip Challenge strictly gates `solid`/`skipped_verified` (Lesson checks never inflate mastery); delete-safe commutative folding; durable `resetAtMs`/`skipValidAfterMs`/`manualStatusFloor` watermarks.
   2. *Numerically consistent statuses everywhere:* `not_started | in_progress | partial | explored | solid | skipped_verified | bypassed` + orthogonal revisit cues match 100% across Home, Sidebar, TopBar, Chapter headers, StepSheet, and Room banners.
   3. *Science-backed Spaced Repetition:* Cepeda-spaced revisits + backward structural remediation surfaced calmly across Home, Sidebar, Folio, Syllabus, StepSheet, and Practice.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc` + `adhoc/data-smoke`):**
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`) + `smoke-data/`):**
   - *Genuine strengths:* `foldUnitMasteryState` (pure commutative reducer), `resolveUnitRoomLifecycle` (14-cell matrix), `resetAtMs`/`skipValidAfterMs` watermarks, and server-gated `skip_challenge_passed` are among the strongest state-machine engineering in the repo (**~8.8/10** on their own).
-  - *Empirical blind spot (`adhoc/data-smoke`):* Across all `86` units in `6` curricula, **`0` `skip_challenge` sessions** and **`0` active `revisit_flagged_reason` rows** have ever been run live (`spacedRevisits` is `false` in `settings.json`); `2` Weighing units have `revisit_due_at` timestamps (`2026-12-31`, `2027-01-01`) set on Dec 28–29 but not yet crossed.
+  - *Empirical blind spot (`smoke-data/`):* Across all `86` units in `6` curricula, **`0` `skip_challenge` sessions** and **`0` active `revisit_flagged_reason` rows** have ever been run live (`spacedRevisits` is `false` in `settings.json`); `2` Weighing units have `revisit_due_at` timestamps (`2026-12-31`, `2027-01-01`) set on Dec 28–29 but not yet crossed.
   - *Verified broken cheques & SOTA gaps:*
     1. **Headline Count Contradiction on `bypassed` Units (`curriculum-layout.ts:435-439`, `curriculum-sync.ts:62` vs `curriculum-studio.tsx:669-670`, `store/curricula.ts:324`):** Chapter headers and `reconcileCurriculumCompletion` **exclude** `bypassed` units from the trackable denominator, while TopBar, Sidebar, and Home **include** `bypassed` in `totalUnits` (`units.length`)! A 5-unit curriculum with 4 `solid` + 1 `bypassed` literally flips to `"Complete"` while displaying **`"4 of 5 solid"`** on Home, Sidebar, and TopBar!
     2. **Spaced Repetition is embryonic and ships dark (`4.5 / 10` standalone):**
@@ -543,7 +543,7 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
 - **Architect Accountability Questions:**
   1. How will `bypassed` units be counted and displayed identically across every single summary surface (Home, Sidebar, TopBar, Chapter header, Completion state)?
   2. Why does `curricula.spacedRevisits` default to `false`—and what makes Spaced Repetition worthy of being an honest, calm, default-ON (or cleanly opt-in) SOTA engine (FIRe? FSRS? transitive structural remediation? hint-rung sensitivity? Confidence hypercorrection)?
-  3. How will Skip Challenge (pass, partial-fail, abort, dismiss) and Revisit workflows be empirically stress-tested given `0` live runs exist in `adhoc/data-smoke` today?
+  3. How will Skip Challenge (pass, partial-fail, abort, dismiss) and Revisit workflows be empirically stress-tested given `0` live runs exist in `smoke-data/` today?
 
 ---
 
@@ -556,8 +556,8 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
   2. *Notebooks & Notes Import:* Shared folder hierarchy + multi-format import (`PDF`, `DOCX`, `EPUB`, `HTML`, `MD`, `TXT`) bridging cleanly with `corpus_sources`.
   3. *Living, Honest Knowledge Graph:* Chains as truth; clear visual and semantic honesty separating passive exposure from cold-verified mastery (`sky_node_evidence`); low duplication and clean maintenance.
   4. *Active Consultation:* Fast search in Sky and seamless star picking into Composers and agent tools (`sky_search` / `sky_inspect`).
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc` + `adhoc/data-smoke`):**
-  - *Empirical truth (`adhoc/data-smoke` v13):* `117` live stars (`127` append-only lines, `117` FTS rows, `117` vectors, `0` vector orphans!), `67` unique chains (`0` dangling chains, `13` isolated stars = `11%`), `1` merged alias, `53` LaTeX stars (`45%`), **`165` `graph_positions` rows → `48` orphaned rows (`29%` bloat!)**. `204` `sky_node_evidence` rows cover `113/117` (`97%`) live stars, **but `63/204` (`31%`) is coarse `unit_fallback` and `115/204` (`56%`) is in-lesson checks—only `21/204` (`10%`) is direct cold practice**.
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`) + `smoke-data/`):**
+  - *Empirical truth (`smoke-data/` v13):* `117` live stars (`127` append-only lines, `117` FTS rows, `117` vectors, `0` vector orphans!), `67` unique chains (`0` dangling chains, `13` isolated stars = `11%`), `1` merged alias, `53` LaTeX stars (`45%`), **`165` `graph_positions` rows → `48` orphaned rows (`29%` bloat!)**. `204` `sky_node_evidence` rows cover `113/117` (`97%`) live stars, **but `63/204` (`31%`) is coarse `unit_fallback` and `115/204` (`56%`) is in-lesson checks—only `21/204` (`10%`) is direct cold practice**.
   - *Verified broken cheques & SOTA gaps across all 5 sub-areas:*
     1. **Zoom & Canvas Scaling/Correctness Seams:**
        - **$O(N)$ array allocation per `pointermove`** (`graph-canvas-renderer.ts:695-706`, no spatial quadtree/grid).
@@ -595,8 +595,8 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
 - **Explicit & Implicit Cheques:**
   1. *Fair hybrid retrieval across 3 semantic targets + 2 lexical targets:* Semantic + FTS5 RRF over **Sky**, **Curricula**, and **Materials**, plus fast Porter+`+#` FTS5 over **Lessons/Practice** and **Side Notes**, reachable via `Ctrl+K` and agent tools (`sky_search`, `read_material`, `session_evidence`).
   2. *Transparent provider freedom & honest controls:* OpenAI, Google, OpenRouter, custom OpenAI-compatible, and local Ollama (`ollama_local`), zero native binaries, accurate progress/rebuild/scope controls.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc` + `adhoc/data-smoke`):**
-  - *Empirical truth (`adhoc/data-smoke` v13):* `1,547` Float16 `768d` vectors (`google:gemini-embedding-001`) — `1,344` `corpus_chunk`, `86` `curriculum_unit`, `117` `sky_node`, `0` vector orphans! (`chat_message` and `side_note` have `0` vectors — declared in `src/core/embeddings.ts:15-16` with zero writers.)
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`) + `smoke-data/`):**
+  - *Empirical truth (`smoke-data/` v13):* `1,547` Float16 `768d` vectors (`google:gemini-embedding-001`) — `1,344` `corpus_chunk`, `86` `curriculum_unit`, `117` `sky_node`, `0` vector orphans! (`chat_message` and `side_note` have `0` vectors — declared in `src/core/embeddings.ts:15-16` with zero writers.)
   - *Verified broken cheques & scaling defects:*
     1. **Broken `Ctrl+K` `"Load more results"` pagination (`global-search-state.ts:61-64` vs `enquiry.ts:48, 114`):** Client advances `limit = 60, 120, 180, 200`, **but server hard-clamps `MAX_ENQUIRY_LIMIT = 30`**! Clicking `"Load more"` when `remainingCount > 0` silently fetches the exact same 30 hits over and over.
     2. **`embeddings.scopes.*` ignored at query time, hidden in UI, and asymmetric on rebuild (`enquiry.ts:253-256`, `embeddings-section.tsx:216,251-263`, `embeddings.ts:699-705,837-842`):** Querying checks only `hasVectorsForEntityType`, ignoring `scopes.*`; Settings hides scope toggles and resets `scopes.*` to `true` when turning semantic search ON; rebuild wipes `sky_node`/`curriculum_unit` vectors when disabled but leaves `corpus_chunk` untouched.
@@ -625,8 +625,8 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
 - **Explicit & Implicit Cheques:**
   1. *Single Attachment Invariant:* Bring images, sketches, PDFs (including scanned/visual PDFs), DOCX, EPUB, HTML, Markdown, code, URLs, or Desktop Folders onto the desk cleanly via attach, drag/drop, or paste—zero silent drops, strong security (ZIP-bomb, symlink, sandboxed blob CSP).
   2. *Full Material CRUD & Parity:* Add, inspect, refresh/retry, relink moved local files, delete cleanly (cascading chunks, dossiers, vectors, and orphan blobs) identically across Curricula and standalone Lessons/Practice, in both Desktop and Browser modes.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc` + `adhoc/data-smoke`):**
-  - *Empirical truth (`adhoc/data-smoke` v13):* `5` corpus sources (including a `118`-file / `1,158`-chunk Desktop folder and a `5`-page visual-only PDF with `5` vision pages and `40` extracted problems), `61` PNG blobs (`21.42 MB`, `0` disk/DB drift) — **yet `2` of `5` sources** (`fermi-problems` 21p visual PDF with `0` chunks; `Mathematical Circles` 9 chunks) sit with `compile_status = null` and zero user-visible recovery path!
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`) + `smoke-data/`):**
+  - *Empirical truth (`smoke-data/` v13):* `5` corpus sources (including a `118`-file / `1,158`-chunk Desktop folder and a `5`-page visual-only PDF with `5` vision pages and `40` extracted problems), `61` PNG blobs (`21.42 MB`, `0` disk/DB drift) — **yet `2` of `5` sources** (`fermi-problems` 21p visual PDF with `0` chunks; `Mathematical Circles` 9 chunks) sit with `compile_status = null` and zero user-visible recovery path!
   - *Verified broken cheques & CRUD gaps:*
     1. **BUG — Browser-Only `"Retry indexing"` / `"Resume indexing"` ALWAYS fails with HTTP 403 (`src/server/corpus-refresh.ts:248-259`):** `MaterialsPopover:771` shows `"Retry indexing"` for failed/partial blob compilations, calling `POST .../refresh` → `refreshLocalCorpusSource()`. Line `248` returns `{ ok: false, skipped: "browser_only" }` **BEFORE** reaching the `storageKind === "blob"` resume branch at line `258`!
     2. **NO Rename (`corpus_sources.title`):** Zero API or UI support to rename a material (e.g., `"sources"` folder in `data-smoke` is permanently titled `"sources"`!).
@@ -654,8 +654,8 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
   1. *Multi-provider freedom:* Seamless BYOK (36+ providers + custom OpenAI-compatible), Antigravity ACP, Claude Code CLI, and ChatGPT/OAuth subscriptions with honest model discovery, thinking-level clamping, and clean error classification.
   2. *SOTA KV-cache economics:* Study-cadence `long` retention on foreground turns, strict `none` retention on one-shots, warm session continuity on ACP/CLI bridges, accurate cache/cost telemetry.
   3. *Rock-solid detached streaming & background jobs:* View disconnects never abort turns; reconnects replay cleanly; mid-turn `Esc` dismissals park safely; crashed background jobs recover cleanly without stuck rows.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc` + `adhoc/data-smoke`):**
-  - *Empirical truth (`adhoc/data-smoke` Dec 28–29 v12/v13):*
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`) + `smoke-data/`):**
+  - *Empirical truth (`smoke-data/` Dec 28–29 v12/v13):*
     - `deepseek:deepseek-flash`: `0/275` zero steps, **`91.5%` all-time cache hit** (`96.8%–99.5%` in evals!).
     - `antigravity:gemini-4-neon` (Dec 28–29): **`77/104` (`74%`) zero-token steps**, `74.3%` cache hit.
     - `antigravity:gemini-helium` (Dec 28–29): **`22/46` (`48%`) zero-token steps**, `55.0%` cache hit.
@@ -679,7 +679,7 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
 - **Architect Accountability Questions:**
   1. How should AGY ACP handle single-process crash isolation, warm-turn image downscaling, and accurate per-step/post-cancel token accounting?
   2. Why does ChatGPT OAuth strip `prompt_cache_retention` and disable transient retries, and how should Claude Code CLI cap parked processes and handle multi-turn continuity?
-  3. Why did two `done/pending` jobs from Dec 22 and Dec 25 remain stranded forever in `adhoc/data-smoke`, and what invariant closes that state machine?
+  3. Why did two `done/pending` jobs from Dec 22 and Dec 25 remain stranded forever in `smoke-data/`, and what invariant closes that state machine?
 
 ---
 
@@ -688,7 +688,7 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
 - **Explicit & Implicit Cheques:**
   1. *Make the LLM happy & effortless:* Flat, zero-footgun tool schemas, universal argument healing, batched actionable errors, clean stop-on-question semantics, 1-to-1 prompt-vs-tool bijection.
   2. *Pedagogical bedrock preserved without lobotomy:* `L0 → L1 → L2 → L3` attention geometry, LearnHarness Socratic craft intact, inspectable/overridable prompt segments, trustworthy multi-domain evaluation harness.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc` + `adhoc/data-smoke`):**
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`) + `smoke-data/`):**
   - *Genuine strengths:* One of the most disciplined areas in the codebase — `L0–L3` composition, byte-identical Unified Lesson toolset with CI sha256 + `PREFIX_TOKEN_CEILINGS` enforcement, `withArgumentHeal`, flat `patchOpSchema`/`readMaterialInputSchema`/`pdfInputSchema`, and LearnHarness bedrock preservation (**0 tokens altered** in 8 core pedagogical files).
   - *Verified defects & LLM-ergonomics seams:*
     1. **11 foreground tools bypass the 30s `serverExecute` abort/timeout guard (`tool-execute.ts`):** `read_material` (async PDF render + hybrid search!), `session_evidence`, `curriculum_inspect`, `curriculum_propose_draft`, `curriculum_patch`, `skip_challenge_passed`, `record_lesson_evidence`, `record_explanation_grade`, `problem`, `conclude`, and plugin question/problem tools execute with **no 30s `runWithAbortGuard` timeout**!
@@ -721,8 +721,8 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
 - **Explicit & Implicit Cheques:**
   1. *Lossless multi-hour sitting continuity:* Automatically compacts long transcripts cleanly between turns (`min(thresholdTokens, contextWindow - 16384)`, keeping `20k` tail) while preserving critical pedagogical invariants, citations, plan bindings, practice verdicts, and curriculum state.
   2. *Honest, controllable Room Memory:* Accurate live context gauge in Board Header + ability to **"tidy room memory"** when approaching limits + visible history marker showing what was tucked away.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc` + `adhoc/data-smoke`):**
-  - *Empirical truth (`adhoc/data-smoke`):* Only `3` compactions occurred across all 26 chats; `0` live end-to-end eval runs have exercised `compact()`.
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`) + `smoke-data/`):**
+  - *Empirical truth (`smoke-data/`):* Only `3` compactions occurred across all 26 chats; `0` live end-to-end eval runs have exercised `compact()`.
   - *Verified P0 Broken Cheques & Information-Loss Seams:*
     1. **CRITICAL — Phantom `"tidy room memory"` Promise (Zero Manual Compaction Anywhere):**
        - `components/room/turn-error-banner.tsx:253` explicitly instructs the learner: **`"Context limit reached — tidy room memory or switch models"`**.
@@ -759,7 +759,7 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
 - **Explicit & Implicit Cheques:**
   1. *Instant, quiet room naming:* Parallel `t=0` Turn-1 naming (with `onFinish` fallback) using the cheap slot (`cacheRetention: "none"`, `thinkingLevel: "off"`), surfacing calmly as `"Naming this room"` with 1-click Stop, respecting manual learner renames and `general.autoTitle` toggle.
   2. *Universal opening coverage:* Works across text, attachment-only, image/sketch-only, and Sky-picks-only openings in Lessons, Practice, Curricula Drafts, and plugin rooms.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc`):**
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`)):**
   - *Verified broken cheques & race conditions:*
     1. **BUG — Curriculum Architect Auto-Titler Effectively Dead (`start-curriculum.ts:82-100,322-332` vs `turn-stream.ts:163-171`):** `createCurriculumFromDraft` pre-populates a naive truncated string via `deriveCurriculumTitle(...)` (never `"New curriculum"` whenever any prompt/file/pick exists). On Turn 1, `isArchitectTitleLocked` sees `trimmedTitle !== "" && trimmedTitle !== "New curriculum"` → returns `true`, **permanently bypassing Turn-1 auto-titling** and leaving raw truncated prompt/filename strings as the curriculum title until `curriculum_propose_draft` fires!
     2. **BUG — Image/Sketch-Only Openings Broken in Two Layers (`opening-prompt.ts:52,61` + `auto-title.ts:116-127,183-184`):**
@@ -786,7 +786,7 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
 - **Explicit & Implicit Cheques:**
   1. *First-class core classroom trio (`PRODUCT.md:33`):* `drawing-pad`, `rich-code-blocks`, and `coding-questions` work seamlessly on Paper & Chalk, inherit `<ExhibitStage>`/`<AssetFocusStage>`/`MOTION_CONTRACT`, and pass strict TypeScript & runtime checks.
   2. *Clean benched containment:* Optional Labs plugins (`competitive-arena`, `flashcards`) stay cleanly isolated behind Developer Mode without leaking security vulnerabilities, bloat, or UI copy into the core app.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc`):**
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`)):**
   - *Verified P0/P1 Bugs & Architectural Seams:*
     1. **`drawing-pad` (`plugins/drawing-pad/**`) — 6 Verified Bugs (Including Root Cause of Owner's First-Stroke Drop!):**
        - **First-stroke drop/revert root cause (`src/main.ts:174-205, 374-375`):** `toggle()` mounts synchronously then fires async `ctx.call("load-draft")`. While the learner draws their first stroke, `active` stroke is NOT yet committed to `state.draft.strokes` (`hasInk === false`). When `load-draft` resolves mid-stroke, `sheets.hydrate()` **overwrites `state.draft`, `pan`, `zoom`, and `initialDraftSnapshot` underneath the active pen gesture!**
@@ -827,7 +827,7 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
 - **Explicit & Implicit Cheques:**
   1. *Snappy local-first performance:* Indexed `<1ms` SQLite reads, O(limit) tail pagination on long 100+ turn sessions, clean Next.js route bundle splitting, zero memory/process leaks.
   2. *Long-term engineering maintainability:* Strict 4-layer hexagonal architecture, full static type safety across app + plugins + Electron, fast reliable CI and release verification.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc` + `code_quality_analysis.md`):**
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`) + `code_quality_analysis.md`):**
   - *Genuine strengths:* `node:sqlite` WAL `v13` (zero native C++ addon builds), 4-layer ESLint import law on `src/` & scoped `components/`, `0` `@ts-ignore`, `0` `TODO`/`FIXME`/`HACK`, `94` `any` across 945+ files under `strict` + `noUncheckedIndexedAccess`, `670` test files (`~159k` LOC) with Windows V8 OOM-safe chunked runner (`run-tests.mjs`).
   - *Verified Performance, Architecture & Maintainability Seams:*
     1. **2–3× Redundant Full-Transcript SQLite Deserialization (`store/chats.ts:162-177`, `app/api/chats/[id]/route.ts:45,51,63,81`, `app/chat/[id]/page.tsx:87,121-158`, `app/curricula/[id]/page.tsx:36`):**
@@ -840,7 +840,7 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
     3. **1,000-Line Ceiling Clustering (45 Files ≥ 800 LOC, 18 Files 900–999 LOC):** Core controllers (`session-model.ts` 987, `classroom-phrases.ts` 986, `chat-codec.ts` 984, `curriculum-mastery.ts` 981, `electron/main.cjs` 975, `corpus-compilation.ts` 966, `graph-canvas-renderer.ts` 965, `store/curricula.ts` 958, `server/curricula.ts` 957, `use-chat-room-model.ts` 956 with 47-prop `ChatProps`, `embeddings.ts` 951, `chat-transcript.tsx` 944, `curriculum-step-sheet.tsx` 941, `chat.tsx` 940, `store/chats.ts` 922, `schema-migrations.ts` 917, `dock-overlay.tsx` 917, `curriculum-atlas-primitives.tsx` 907) sit packed right below 1,000 LOC—indicating file-splitting by line count rather than cohesive responsibility.
     4. **Type-Safety & CI Blind Spots:** Root `tsconfig.json:47-51` and `.github/workflows/ci.yml` exclude `plugins/` (hiding the broken `drawing-pad` TS error and all plugin unit tests); **19 `electron/*.cjs` files (2,699 LOC)** are ignored by both ESLint and TypeScript (`no // @ts-check`); `plugins/flashcards` (~2.1k LOC) is untyped JS.
     5. **SQLite WAL, Orphan Blob GC & Process Cleanup Seams:**
-       - No periodic `PRAGMA wal_checkpoint(PASSIVE/TRUNCATE)` or `PRAGMA optimize` (in `adhoc/data-smoke`, WAL reached `4.4 MB` beside a `20.1 MB` DB).
+       - No periodic `PRAGMA wal_checkpoint(PASSIVE/TRUNCATE)` or `PRAGMA optimize` (in `smoke-data/`, WAL reached `4.4 MB` beside a `20.1 MB` DB).
        - `sweepOrphanBlobs()` (`C15`) is unscheduled and runs 4 synchronous full-table `LIKE` scans on every delete; `graph_positions` leaks orphans (`48` rows in `data-smoke`).
        - `electron/main.cjs:364-377` (`killServer()`) sends `SIGTERM` + 3s `SIGKILL` **without `taskkill /PID /T /F` on Windows**, risking orphaned server descendants (ACP/CLI/test runners/browser-service) on exit, and its 3s timer cannot fire inside `process.on("exit")`.
        - `next.config.ts:44-144` & `scripts/build-server.mjs:83-163` depend on fragile manual `outputFileTracingIncludes` lists and post-trace symlink flattening for Windows NSIS 7za.
@@ -861,9 +861,9 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
 - **Footprint & Actors:** `electron/{main,preload,menu,context-menu,security-helpers,appearance-chrome,owned-temp-file,window-expansion,server-title-guard}.cjs`, `electron-builder.yml`, `scripts/{build-icons,build-server,sync-electron-deps,verify-release}.mjs/.ts`, `app/icon.svg`, `build/`, `package.json`, `LICENSE`, `README.md`, `AGENTS.md`, `.gitignore`, `.github/workflows/ci.yml`, `src/server/desktop-access.ts`, `proxy.ts`, `scripts/browser_fetch.py`.
 - **Explicit & Implicit Cheques:**
   1. *Polished cross-platform App Icons:* Crisp, brand-faithful icons across browser tab, Windows taskbar/installer/uninstaller, macOS dock/DMG, Linux desktop entry, and notifications/tray.
-  2. *Trustworthy Install, Update, Migrate & Uninstall:* Clean installer without scary unsigned warnings (or transparent open-source guidance), working auto-updater, lossless migration from legacy *Brain Workbench*, and honest uninstaller handling user data (`%APPDATA%\Chalk & Sky\`).
+  2. *Trustworthy Install, Update, Migrate & Uninstall:* Clean installer without scary unsigned warnings (or transparent open-source guidance), working auto-updater, lossless userData migration where applicable, and honest uninstaller handling user data (`%APPDATA%\Chalk & Sky\`).
   3. *Git Public Readiness & Defense-in-Depth Security:* Clean open-source repo (`AGPL-3.0`), accurate README & third-party notices, zero leaked secrets/local paths/legacy branding, hardened subprocesses & local auth.
-- **Current Forensic State & Empirical Truth (`HEAD 6923abc`):**
+- **Current Forensic State & Empirical Truth (`main` (`v1.0.0-beta`)):**
   - *Genuine strengths:* Hardened Electron `BrowserWindow` (`contextIsolation`, `sandbox`, `!nodeIntegration`, `webSecurity`, `<webview>` blocked, IPC sender/origin validation), 256-bit per-launch `x-learnharness-desktop` capability, SSRF DNS-pinning across Node & Python, fail-closed `build-server.mjs` secret/DB refusal gates, and clean `.gitignore` (0 tracked secrets/DBs).
   - *Verified P0/P1 Gaps Blocking Public Beta-1 Distribution:*
     1. **App Icons (`scripts/build-icons.mjs`, `app/icon.svg`, `build/`):**
@@ -876,11 +876,11 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
        - **Unsigned binary:** Zero code-signing config → Windows SmartScreen warning on every fresh install.
        - **Auto-updater permanently disabled in every packaged build:** Full `electron-updater` IPC/UI/logging is wired and shipped in `app.asar`, **yet `electron-builder.yml` has NO `publish:` block**—so `app-update.yml` is never generated and `setupAutoUpdater()` (`main.cjs:617`) logs `"no update feed configured — updater disabled"` on every boot!
        - **Uninstaller silently abandons user data & plaintext secrets:** Standard NSIS with no `deleteAppDataOnUninstall` and no custom `.nsh` prompt—uninstalling leaves `%APPDATA%\Chalk & Sky\` (`workbench.db`, blobs, logs, **plaintext `auth.json`**, OAuth credentials) behind on disk with zero user choice or notice!
-       - **Incomplete `Brain Workbench` → `Chalk & Sky` migration (`electron/security-helpers.cjs:71-104`):** Copies `data/`, `auth.json`, `chatgpt-credentials.json`, `window-state.json`, **but omits `plugins-state.json`, `github-copilot-credentials.json`, and `xai-credentials.json`!**
+       - **Incomplete legacy userData migration helper (`electron/security-helpers.cjs:71-104`):** Copies `data/`, `auth.json`, `chatgpt-credentials.json`, `window-state.json`, **but omits `plugins-state.json`, `github-copilot-credentials.json`, and `xai-credentials.json`!**
     3. **Git Public Readiness:**
        - **Missing consolidated root `THIRD-PARTY.md` / `NOTICE`** (notices scattered across 6 subdirectories while shipping AGPL-3.0 + bundled fonts/WASM/FSRS).
        - **Stale `README.md`:** Still reads `"Chalk & Sky (Personal Workspace Build)"`, claims `workbench.db v8` (actual `v13`), claims "5 core plugins including Competitive Arena (with Neovim bridge)" (contradicting `PRODUCT.md`), omits `curl_cffi` Python dep. `AGENTS.md` is 17-line Next.js boilerplate.
-       - **Package & user-facing naming leaks:** `package.json` still has `"name": "brain-workbench"`, `"homepage": ""`, `"private": true`, missing `"repository"`/`"bugs"` (`verify-release.ts:53` hardcodes `"brain-workbench"`). **User-facing HTTP 403 error strings** in `src/server/desktop-access.ts:62,76` still read `"Brain Workbench"`! `50` hits for `learnharness` and `29` hits for `brainworkbench`/`brain-workbench` remain; one fixture carries `/Users/amos/Downloads/...` (`tests/fixtures/golden-data/...:3055`). Internal planning files (`.impeccable/*`) sit tracked at repo root.
+       - **Package & user-facing naming leaks:** `package.json` still has `"name": "chalk-and-sky"`, `"homepage": ""`, `"private": true`, missing `"repository"`/`"bugs"` (`verify-release.ts:53` hardcodes `"chalk-and-sky"`). **User-facing HTTP 403 error strings** in `src/server/desktop-access.ts:62,76` still read `"Chalk & Sky"`! `50` hits for `learnharness` and `29` hits for `chalk-and-sky`/`chalk-and-sky` remain; one fixture carries `/Users/amos/Downloads/...` (`tests/fixtures/golden-data/...:3055`). Internal planning files (`.impeccable/*`) sit tracked at repo root.
        - **CI blind spots (`.github/workflows/ci.yml`):** Never runs plugin `tsc`, never runs plugin unit tests, never runs macOS, never builds/smokes `electron-builder` packaging.
     4. **Security Hardening Gaps:**
        - **P0 BYOK key leak in `competitive-arena/src/python-runner.ts:42-54`** (`C20`) + **OOM buffering in `scripts/browser_fetch.py:298-323`** (duplicated in `competitive-arena`, buffers full body in RAM before checking 5 MiB limit; plus untracked `scripts/__pycache__/`).
@@ -890,10 +890,10 @@ That single delta (`7.7` Weave sitting atop a `6.47` Cog Mean, with 7 cogs below
 - **SOTA Rating:** **4.9 / 10** *(Electron sandbox/IPC ~8.5; Packaging, Updater, Uninstaller, Icons & Public Readiness ~3.5)* · **Confidence:** **95%**.
 - **Directional Nudges *(Non-Prescriptive)*:**
   - Make **public release honesty** non-negotiable: either wire a real GitHub Releases `publish:` feed so `electron-updater` works (or hide update UI cleanly when unconfigured), add an explicit NSIS uninstaller prompt (*"Keep my study library & Sky data"* vs *"Remove everything including saved API keys"*), decide explicit Beta-1 OS matrix (Windows-first documented honestly vs. macOS/Linux `.icns`/DMG/AppImage parity), and consider Electron `safeStorage` for BYOK keys in desktop mode.
-  - Scrub every user-facing `"Brain Workbench"` string, update `README.md` to match `v13` reality, consolidate `THIRD-PARTY.md`, deduplicate `browser_fetch.py` with streaming byte limits, and expand CI to cover plugins & packaging.
+  - Scrub every user-facing `"Chalk & Sky"` string, update `README.md` to match `v13` reality, consolidate `THIRD-PARTY.md`, deduplicate `browser_fetch.py` with streaming byte limits, and expand CI to cover plugins & packaging.
 - **Architect Accountability Questions:**
   1. What is the exact Beta-1 public distribution contract (OS targets, signing/SmartScreen posture, update channel, uninstaller data-retention prompt, and Electron `safeStorage` for `auth.json`)?
-  2. Which legacy `learnharness`/`brain-workbench` identifiers must stay stable for data/plugin compatibility vs. which MUST be cleaned before opening the Git repository publicly?
+  2. Which internal `learnharness` identifiers (`LH_*`, `learnharness-plugin-api`) must stay stable for data/plugin compatibility vs. which MUST be cleaned before opening the Git repository publicly?
   3. How will CI enforce zero regressions across core + all plugins + Electron packaging?
 
 ---
@@ -916,7 +916,7 @@ Across the competitive landscape (ChatGPT/Claude wrappers, NotebookLM, Obsidian,
 
 ### 4.2 Where the Top-Down Weave Is Currently Fraying (Honest Critique of `CW`)
 
-Measuring the Weave not by its **intent** (`9.5/10`) or **inner-loop prose feel** (`8.8/10`), but by its **delivered cross-cog coherence at `HEAD 6923abc`**:
+Measuring the Weave not by its **intent** (`9.5/10`) or **inner-loop prose feel** (`8.8/10`), but by its **delivered cross-cog coherence at `main` (`v1.0.0-beta`)**:
 
 1. **The Outer Epistemic Loop Is Only Half-Closed:**
    - The learner puts **high-signal epistemic inputs** into the Inner Loop (`79%` Confidence ratings, `41%` Thinking Notes, `54` Sketches, `23` Side Note threads, `10` Practice sittings).
@@ -1004,7 +1004,7 @@ flowchart LR
 
 ## 6. End-to-End User-Journey Stress Tests
 
-Tracing five realistic journeys end-to-end across `HEAD 6923abc` exposes where serenity, trust, and continuity actually break in the learner's hands.
+Tracing five realistic journeys end-to-end across `main` (`v1.0.0-beta`) exposes where serenity, trust, and continuity actually break in the learner's hands.
 
 ### Journey 1 — Fresh Desktop Learner: First Lesson with Sketch, Confidence, Side Notes, Sky & Delete
 1. **Install & Boot (`C22` → `C04`):** Downloads Windows NSIS installer → hits unsigned **SmartScreen warning**. Opens Paper Home → `coding-questions` is **silently disabled** despite `PRODUCT.md`; updater logs *"disabled — no update feed configured."*
@@ -1026,7 +1026,7 @@ Tracing five realistic journeys end-to-end across `HEAD 6923abc` exposes where s
 
 ### Journey 4 — Browser-Only Deployment vs. Desktop Uninstall & Migration
 1. **Browser-Only Study (`C15` → `C22`):** Uploads a PDF whose compilation partially fails; clicks `"Retry indexing"` in `MaterialsPopover` → **HTTP 403 (`browser_only`)** because `corpus-refresh.ts:248` rejects browser-only before the blob-resume branch! Cancels a drafted browser PDF upload chip → **orphans `chat_sources` row on server**. Wants to import a URL or rename/inspect a material → **no UI**.
-2. **Desktop Migration & Uninstall (`C22` → `C21`):** Existing *Brain Workbench* user upgrades → migration **drops `plugins-state.json` and Copilot/xAI OAuth creds**. User quits on Windows → `killServer()` sends `SIGTERM` without `taskkill /T /F`, risking orphaned child processes. User uninstalls via Windows Apps → NSIS **silently leaves `%APPDATA%\Chalk & Sky\` including plaintext `auth.json` API keys on disk** with zero warning or option.
+2. **Desktop Migration & Uninstall (`C22` → `C21`):** Legacy userData migration helper **drops `plugins-state.json` and Copilot/xAI OAuth creds**. User quits on Windows → `killServer()` sends `SIGTERM` without `taskkill /T /F`, risking orphaned child processes. User uninstalls via Windows Apps → NSIS **silently leaves `%APPDATA%\Chalk & Sky\` including plaintext `auth.json` API keys on disk** with zero warning or option.
 
 ### Journey 5 — Restraint & Honesty Torture Test (Toggles OFF, Free Recall, Narrow/Touch)
 1. **Turn Your Sky OFF (`C07` → `C04` → `C06` → `C13` → `C14`):** Learner disables Your Sky in Settings → Home still shows Ambient Sky & `"Pick ideas from your sky"` & `"Or seed Your Sky from notes"`, Rail still shows `Sky`, `/knowledge` still works & imports stars, `Ctrl+K` still searches Sky, SQLite keeps writing `sky_node_evidence`, semantic rebuild keeps embedding Sky stars, and all 22 Sky sliders remain clickable!
@@ -1049,15 +1049,15 @@ Rather than handing Solution Architects a flat bag of 100+ disconnected bug tick
 | **P6 — Multi-Provider Transport & Context-Accounting Skew** | Provider transports diverge on usage reporting, image budgets, cache TTLs, and process lifecycles—poisoning shared telemetry and compaction. | `C16`, `C17`, `C18` | AGY ACP 48–74% zero-token steps + dropped cancel usage + un-downscaled warm images + single-process blast radius; `measuredContextTokens()` ignoring ACP fields; Claude Code `cliContextWindow` ignored by compaction trigger + cold `end_turn` replay + unbounded process pool; ChatGPT stripping `prompt_cache_retention` & 0 retries; 11 foreground tools lacking 30s timeout; 11-call `curriculum_inspect` loop. |
 | **P7 — Local Scale, Cache-Churn & Rendering Ceilings** | Algorithms that feel snappy at 20 items degrade quadratically or thrash full caches at real multi-book / multi-month scale. | `C13`, `C14`, `C15`, `C20`, `C21` | `getChatForView` 2–3× full deserialization on tail/SSR/stats/Discuss; Sky $O(N^2)$ ambient KDE, per-tick `measureText`, $O(N)$ hover alloc, $O(N^2)$ label culling, DPR blind spot; Vectors linear scan + full `corpus_chunk` cache flush on any write + 450v400 double-chunk; `rich-code-blocks` killing WASM TeX worker on syntax error + no persistent cache; unscheduled `sweepOrphanBlobs` doing 4× full-table `LIKE` scans; 48 orphan `graph_positions`; no periodic WAL checkpoint. |
 | **P8 — Structural Coupling & Verification Blind Spots** | Top-down iteration bypassed architectural boundaries and left plugins, Electron, and untried product paths outside automated gates. | `C12`, `C17`, `C20`, `C21`, `C22` | 63-file circular import SCC across 178 flat `components/*.tsx` files + 6 `src/` cycles; 45 files ≥800 LOC (47-prop `ChatProps`); `plugins/` excluded from root `tsc` & CI (hiding `drawing-pad` TS break); 19 untyped `electron/*.cjs` files & untyped `flashcards`; missing `exhaustive-deps` & `import/no-cycle`; `0` live runs of Skip Challenge, Revisit, Free Recall, Claude, and real `compact()`. |
-| **P9 — Public Release, Packaging & Security Readiness Gap** | Desktop-dev ergonomics have not yet crossed the bar for trustworthy public open-source distribution. | `C20`, `C22`, `C17` | P0 `competitive-arena` `process.env` BYOK key leak while still packaged in installers; `browser_fetch.py` OOM buffering + duplication; `fetchViaJina` third-party URL leak; Windows-only unsigned installer; missing `publish:` block disabling `electron-updater`; uninstaller silently leaving `%APPDATA%` + plaintext `auth.json`; missing `.icns`/Linux/favicon/Tray; missing root `THIRD-PARTY.md`; stale `README.md` (`v8`); user-facing `"Brain Workbench"` 403 strings; Windows `killServer` tree leak. |
+| **P9 — Public Release, Packaging & Security Readiness Gap** | Desktop-dev ergonomics have not yet crossed the bar for trustworthy public open-source distribution. | `C20`, `C22`, `C17` | P0 `competitive-arena` `process.env` BYOK key leak while still packaged in installers; `browser_fetch.py` OOM buffering + duplication; `fetchViaJina` third-party URL leak; Windows-only unsigned installer; missing `publish:` block disabling `electron-updater`; uninstaller silently leaving `%APPDATA%` + plaintext `auth.json`; missing `.icns`/Linux/favicon/Tray; missing root `THIRD-PARTY.md`; stale `README.md` (`v8`); user-facing `"Chalk & Sky"` 403 strings; Windows `killServer` tree leak. |
 
 ---
 
 ## 8. Complete 1-to-1 Traceability Matrix — Beta-1 Checkpoint Hardening Checklist
 
-Every single item from the owner's Beta-1 Checkpoint Hardening list is mapped below to its owning Cog(s), Architect Track, verified status at `HEAD 6923abc`, and primary finding so no Solution Architect can sidestep any requirement.
+Every single item from the owner's Beta-1 Checkpoint Hardening list is mapped below to its owning Cog(s), Architect Track, verified status at `main` (`v1.0.0-beta`), and primary finding so no Solution Architect can sidestep any requirement.
 
-| User Checklist Section & Item | Owning Cog(s) | Track | Verified Status (`6923abc`) | Key Forensic Finding / Accountability Anchor |
+| User Checklist Section & Item | Owning Cog(s) | Track | Verified Status (`main`) | Key Forensic Finding / Accountability Anchor |
 |---|---|---|---|---|
 | **APP EXPERIENCE** | | | | |
 | 1. No jank anywhere (icons, texts, boxes, scrolls, buttons, cursors, conditional elements) | `C01`, `C05`, `C08` | A, B, C | **Partial** | 0.00px Paper↔Chalk & `BoardActivityRow` landed, **but** 20+ native `title=`, missing `cursor-pointer` buttons, `SideThreadPopover` z-60 tooltip bug, cold-SSR curtain flash, double route+curtain animation, capture-click 8s overlay trap, Search 250ms list jump. |
@@ -1073,8 +1073,8 @@ Every single item from the owner's Beta-1 Checkpoint Hardening list is mapped be
 | 12. All LLM tools & prompts provided by the harness | `C17` | F | **Strong w/ Seams** | 27 core tools + 44 `.md` files + TS-hardcoded subagent/compaction prompts; `00-phase-gate.md` & `40-jobs.md` & `55-images.md` bijection drift; `send_to_user`/narration guard absent outside Lesson; `pi-run.ts` dead `transientRetries` & KV-busting cutoff; `PromptSegmentDialog` hides TS prompts. |
 | 13. Ink, Chalk & Sky identity | `C01`, `C13`, `CW` | A, E | **Strong w/ Seams** | Warm Paper/Chalk & OKLCH `--ink` identity is distinctive; seams in Student `--ink` bold/italic override (`C02`), Chalk literal fallback drift (`C01`), Home `AmbientSkyCanvas` Paper-mode bug (`C04`/`C13`), invisible Sky mastery (`C13`). |
 | 14. App Icons | `C22` | G | **Incomplete** | Windows `.ico` & 512px `.png` only; missing macOS `.icns`, Linux multi-size PNGs, `favicon.ico`, `apple-touch-icon`, Electron Tray; always-dark badge; regex SVG extraction. |
-| 15. Git Public Readiness | `C22`, `C20` | G | **Not Ready** | Missing root `THIRD-PARTY.md`; stale `README.md` (`v8`, Arena claim); `"brain-workbench"` package name & `"Brain Workbench"` user-facing 403 strings; P0 `competitive-arena` env key leak + `browser_fetch.py` OOM/duplication; plaintext `auth.json` on Windows; CI skips plugins & Electron packaging. |
-| 16. Installer & Uninstallers | `C22` | G | **Not Ready** | Windows x64 unsigned NSIS only (SmartScreen warning); **no `publish:` block permanently disables bundled `electron-updater`**; uninstaller silently leaves `%APPDATA%` + plaintext `auth.json`; zero macOS/Linux targets; legacy migration misses `plugins-state.json` & Copilot/xAI creds. |
+| 15. Git Public Readiness | `C22`, `C20` | G | **Not Ready** | Missing root `THIRD-PARTY.md`; stale `README.md` (`v8`, Arena claim); `"chalk-and-sky"` package name & `"Chalk & Sky"` user-facing 403 strings; P0 `competitive-arena` env key leak + `browser_fetch.py` OOM/duplication; plaintext `auth.json` on Windows; CI skips plugins & Electron packaging. |
+| 16. Installer & Uninstallers | `C22` | G | **Not Ready** | Windows x64 unsigned NSIS only (SmartScreen warning); **no `publish:` block permanently disables bundled `electron-updater`**; uninstaller silently leaves `%APPDATA%` + plaintext `auth.json`; zero macOS/Linux targets; legacy userData migration misses `plugins-state.json` & Copilot/xAI creds. |
 | 17. App Performance & Maintainability | `C21` | G | **Strong w/ Debt** | Clean 4-layer ESLint & `6,200+` tests, **but** `getChatForView` 2–3× redundant full deserialization on tail/SSR/stats/Discuss, **63-file component import cycle** (178 flat root components), 45 files ≥800 LOC, `plugins/` excluded from `tsc`/CI, untyped `electron/*.cjs`, no periodic WAL checkpoint, Windows `killServer` tree leak. |
 | **HOME PAGE** | | | | |
 | 1. Model selector | `C04`, `C03` | B, A | **Partial** | Clean `strong`/`curricula` slot switching; carries false `"Mod+K · Shift+Tab"` tooltip; hidden alongside `SideWorkPill` when unconfigured fresh welcome. |
@@ -1151,7 +1151,7 @@ This document is designed to fan out to **7 Independent Solution Architects** (o
 ### 9.2 Required Deliverable From Each Solution Architect
 
 Each Solution Architect's response to this rumination must contain:
-1. **Independent Empirical Verification:** Confirm, correct, or expand every finding for their cog(s) directly against `HEAD 6923abc` and `adhoc/data-smoke` (never blindly accept our claims or nudges).
+1. **Independent Empirical Verification:** Confirm, correct, or expand every finding for their cog(s) directly against `main` (`v1.0.0-beta`) and `smoke-data/` (never blindly accept our claims or nudges).
 2. **Explicit Cheque Resolution Table:** For every broken promise, dead scaffold, and Accountability Question under their cog(s), commit cleanly to one of three honest dispositions: **Harden to SOTA**, **Simplify / Descope Honestly** (removing the false promise cleanly), or **Explicitly Defer Post-Beta-1** (with zero misleading UI left visible).
 3. **Industry-SOTA Design Contract:** Name the battle-tested industry pattern adopted for each cog, define hard invariants/budgets (latency, memory, zero-CLS, security, type-safety, cache hit rate), and declare exact cross-track interface changes.
 4. **Weave-Preservation Proof:** Explicitly verify compliance with all 6 Non-Negotiable Weave Invariants (`§4.3`), `0` non-test files `>= 1,000 LOC`, strict 4-layer hexagonal boundaries (including dissolving the 63-file component cycle), and zero unapproved feature creep beyond the Beta-1 freeze.

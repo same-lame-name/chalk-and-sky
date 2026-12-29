@@ -1,6 +1,6 @@
 # Rich code blocks
 
-A built-in Brain Workbench classroom instrument using only the public plugin API.
+A built-in Chalk & Sky classroom instrument using only the public plugin API.
 It turns higher-level notation into **static SVG**:
 
 | Initially-off setting | Fence | Content |

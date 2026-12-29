@@ -9,6 +9,8 @@
    trigger document-wide style/layout work on long transcripts. */
 @source not inline("container");
 @source not "../tests";
+@source not "../docs";
+@source not "../smoke-data";
 @source "../node_modules/streamdown/dist/*.js";
 
 @custom-variant dark (&:is(.dark *));

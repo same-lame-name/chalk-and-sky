@@ -5,7 +5,7 @@
  * `electron-builder.yml` (`productName: "Chalk & Sky"`, `appId: "com.chalkandsky.app"`,
  * Windows NSIS `Chalk-and-Sky-Setup-${version}.exe` + `.blockmap` + `latest.yml`).
  *
- * CLI (cwd = brainworkbench/):
+ * CLI (cwd = repo root):
  *   tsx scripts/verify-release.ts local [--skip-smoke]
  *     → runs the full local release verification matrix:
  *       plugins:check-sdk, electron:check-deps, typecheck, lint, test,

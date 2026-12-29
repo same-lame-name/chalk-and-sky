@@ -62,14 +62,14 @@ function clampWindowBounds(raw, getWorkArea, fallback = { width: 1440, height: 9
 
 /**
  * One-time, non-destructive userData migration from legacy desktop product names
- * (e.g. "Brain Workbench") into the current product folder ("Chalk & Sky").
+ * (e.g. prior product folders) into the current product folder ("Chalk & Sky").
  * Runs strictly before the child server boots when target `data/` is absent and
  * a legacy `data/` directory exists; leaves the legacy directory intact on disk.
  */
 function migrateLegacyUserDataDir({
 	appDataDir,
 	productName,
-	legacyNames = ["Brain Workbench"],
+	legacyNames = [],
 	fsImpl = fs,
 	log = () => {},
 }) {

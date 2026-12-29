@@ -197,7 +197,7 @@ export function createPluginApiReference({ sdk }) {
 	}
 	const publicEntries = ordered.filter(entry => entry.public), supporting = ordered.filter(entry => !entry.public);
 	const home = [
-		"# Brain Workbench Plugin API Reference",
+		"# Chalk & Sky Plugin API Reference",
 		"",
 		marker,
 		"",

@@ -7,7 +7,7 @@ import { placementOf, type SourceEntry, type SourceFolder, type SourceOrganizati
 /**
  * UNIFIED SIDEBAR PHYSICS & NOTEBOOKS MODEL (sidebar redesign).
  *
- * Pure, DOM-free contract governing every sidebar across Brain Workbench:
+ * Pure, DOM-free contract governing every sidebar across Chalk & Sky:
  *   1. Left App Shelf (`Lessons`, `Practice`, and future plugin shelves)
  *   2. Right Companion Panel (`Today's plan`, docked `Side question`, and
  *      future plugin panels)

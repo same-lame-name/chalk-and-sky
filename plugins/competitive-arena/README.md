@@ -1,6 +1,6 @@
 # Competitive Arena
 
-Optional Brain Workbench plugin for structured competitive programming practice:
+Optional Chalk & Sky plugin for structured competitive programming practice:
 
 - **ThemeCP Ladder Engine** (`ladder`): self-balancing 4-problem P1–P4 rounds, AK/drop progression, upsolve gate, and Three-I's telemetry.
 - **Curated Problem & Resource Catalog** (`catalog`): unified offline database (`catalog.json`) spanning progvar.fun, YouKn0wWho's UTL, Codeforces, AtCoder, CSES, and USACO, with SSRF-protected live statement fetching.

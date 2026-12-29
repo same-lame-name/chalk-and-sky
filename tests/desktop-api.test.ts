@@ -135,16 +135,16 @@ test("electron security helpers enforce trusted IPC, loopback CSP, and clamped w
 	assert.match(mainSrc, /migrateLegacyUserDataDir/);
 });
 
-test("migrateLegacyUserDataDir copies Brain Workbench data non-destructively into Chalk & Sky on first boot", () => {
+test("migrateLegacyUserDataDir copies legacy userData non-destructively into Chalk & Sky on first boot", () => {
 	const root = mkdtempSync(path.join(tmpdir(), "lh-legacy-userdata-"));
 	try {
-		const legacyRoot = path.join(root, "Brain Workbench");
+		const legacyRoot = path.join(root, "Legacy App");
 		mkdirSync(path.join(legacyRoot, "data", "blobs"), { recursive: true });
 		writeFileSync(path.join(legacyRoot, "data", "settings.json"), '{"appearance":{"mode":"paper"}}');
 		writeFileSync(path.join(legacyRoot, "data", "blobs", "sample.txt"), "hello");
 		writeFileSync(path.join(legacyRoot, "auth.json"), '{"OPENAI_API_KEY":"sk-test"}');
 
-		const migrated = migrateLegacyUserDataDir({ appDataDir: root, productName: "Chalk & Sky" });
+		const migrated = migrateLegacyUserDataDir({ appDataDir: root, productName: "Chalk & Sky", legacyNames: ["Legacy App"] });
 		assert.equal(migrated.status, "migrated");
 		assert.equal(
 			readFileSync(path.join(root, "Chalk & Sky", "data", "settings.json"), "utf8"),
@@ -155,7 +155,7 @@ test("migrateLegacyUserDataDir copies Brain Workbench data non-destructively int
 		assert.equal(existsSync(path.join(legacyRoot, "data", "settings.json")), true);
 
 		// Subsequent runs are idempotent no-ops once target data/ exists.
-		const second = migrateLegacyUserDataDir({ appDataDir: root, productName: "Chalk & Sky" });
+		const second = migrateLegacyUserDataDir({ appDataDir: root, productName: "Chalk & Sky", legacyNames: ["Legacy App"] });
 		assert.equal(second.status, "current");
 	} finally {
 		rmSync(root, { recursive: true, force: true });

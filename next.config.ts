@@ -67,6 +67,7 @@ const nextConfig: NextConfig = {
 	outputFileTracingExcludes: {
 		"*": [
 			"**/data/**/*",
+			"docs/**/*",
 			"smoke-data/**/*",
 			"**/smoke-data/**/*",
 			"auth.json",

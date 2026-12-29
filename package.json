@@ -5,7 +5,14 @@
 	"author": {
 		"name": "Chalk & Sky Contributors"
 	},
-	"homepage": "",
+	"homepage": "https://github.com/same-lame-name/chalk-and-sky",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/same-lame-name/chalk-and-sky.git"
+	},
+	"bugs": {
+		"url": "https://github.com/same-lame-name/chalk-and-sky/issues"
+	},
 	"desktopName": "chalk-and-sky.desktop",
 	"description": "Chalk & Sky — a personal tutor with a memory: lessons, practice, and a sky of what you know.",
 	"type": "module",

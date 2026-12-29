@@ -3,8 +3,8 @@
  * (`scripts/eval-live.ts`, `IMP-0b`).
  *
  * Clean two-file configuration (zero invented config schemas):
- *  - `brainworkbench/.eval/auth.json`     (or `--auth-file <path>`)
- *  - `brainworkbench/.eval/settings.json` (or `--settings-file <path>`)
+ *  - `.eval/auth.json`     (or `--auth-file <path>`)
+ *  - `.eval/settings.json` (or `--settings-file <path>`)
  *
  * Strictly opt-in (`npm run eval:live`) — NEVER executes during `npm test` or offline CI.
  * Always runs against an isolated `os.tmpdir()` database (`0` mutations to real data).
@@ -321,7 +321,7 @@ function assertProvidersReady(
 	}
 	if (missing.length > 0) {
 		throw new Error(
-			`Missing credential / binary for: ${missing.join(", ")}. Put your keys in brainworkbench/.eval/auth.json (or pass --auth-file; active auth path: ${authResolvedPath}). For Antigravity ACP, verify agy.exe is installed.`,
+			`Missing credential / binary for: ${missing.join(", ")}. Put your keys in .eval/auth.json (or pass --auth-file; active auth path: ${authResolvedPath}). For Antigravity ACP, verify agy.exe is installed.`,
 		);
 	}
 }

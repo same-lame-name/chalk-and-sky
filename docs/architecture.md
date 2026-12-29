@@ -1,12 +1,12 @@
 # Chalk & Sky — System Architecture & Improvement Roadmap
 
-> **Scope:** Independent architectural baseline for **Chalk & Sky** (`brainworkbench/`, branch `ui-ux-sota-ready`, originally forked from upstream LearnHarness `v0.6`, updated through **Initiatives 1–30: Standardization Phases 0–5, Initiative A + Stage `B-0A`, Sky Sanctity Phase 1, Upstream `learnharness v0.9.3` Hardening `U-1 → U-2`, Stage `H-1`, Stage `B-0B`, Post-`B-0B` Beta-1 Craft & Hardening, Stage `B-0C`, Lean Core Curriculum Engine (`Stage B-1`), Backend/Tooling/Memory/LLM SOTA Overhaul (`workbench.db v6 → v12`: Unified Study Corpus, Compiled Dossiers `corpus_source_dossiers`, `corpus_vision_pages`, `curriculum_problems`, Fair Multi-Target `Ctrl+K` Enquiry + `curricula_fts`, Living Sky `sky_node_evidence`), and Desktop UI/UX SOTA Unification (`UI-WS1 → UI-WS6`)**). Companion to [vision.md](vision.md), [ui-ux-SOTA-plan.md](ui-ux-SOTA-plan.md), [api-tool-llm-sota.md](api-tool-llm-sota.md), [curricula-shed-dead-weight-core-engine.md](curricula-shed-dead-weight-core-engine.md), and [curriculum-adoption-plan.md](curriculum-adoption-plan.md).
+> **Scope:** Independent architectural baseline for **Chalk & Sky** (`chalk-and-sky`, originally forked from upstream LearnHarness `v0.6`, updated through **Initiatives 1–30: Standardization Phases 0–5, Initiative A + Stage `B-0A`, Sky Sanctity Phase 1, Upstream `learnharness v0.9.3` Hardening `U-1 → U-2`, Stage `H-1`, Stage `B-0B`, Post-`B-0B` Beta-1 Craft & Hardening, Stage `B-0C`, Lean Core Curriculum Engine (`Stage B-1`), Backend/Tooling/Memory/LLM SOTA Overhaul (`workbench.db v6 → v12`: Unified Study Corpus, Compiled Dossiers `corpus_source_dossiers`, `corpus_vision_pages`, `curriculum_problems`, Fair Multi-Target `Ctrl+K` Enquiry + `curricula_fts`, Living Sky `sky_node_evidence`), and Desktop UI/UX SOTA Unification (`UI-WS1 → UI-WS6`)**). Companion to [vision.md](vision.md), [PRODUCT.md](../PRODUCT.md), [DESIGN.md](../DESIGN.md), and [docs/ruminations/polish-beta-1-sota-ruminations.md](ruminations/polish-beta-1-sota-ruminations.md).
 
 ---
 
 ## 1. Architectural Overview & Core Invariants
 
-**Chalk & Sky** is a **local-first, single-user Next.js 16 + Electron 44 personal learning instrument**. All user data, provider keys, SQLite records, media blobs, and plugins live locally on disk under a single relocatable data seam (`LH_DATA_DIR`, defaulting to `brainworkbench/data/` in web dev and `%APPDATA%\Chalk & Sky\data` in packaged Electron).
+**Chalk & Sky** is a **local-first, single-user Next.js 16 + Electron 44 personal learning instrument**. All user data, provider keys, SQLite records, media blobs, and plugins live locally on disk under a single relocatable data seam (`LH_DATA_DIR`, defaulting to `data/` in web dev and `%APPDATA%\Chalk & Sky\data` in packaged Electron).
 
 ### The 4-Layer Import Law (Enforced by `eslint.config.mjs`)
 
@@ -211,7 +211,7 @@ Migrated away from per-chat monolithic JSON files and JSONL ledgers onto Node 24
 
 ## 9. Areas of Improvement (Remaining Engineering & UX Roadmap)
 
-With Initiatives 1–30 complete (including Desktop UI/UX SOTA Unification `UI-WS1 → UI-WS6` at **`workbench.db v12`**), the remaining roadmap follows [curriculum-adoption-plan.md](curriculum-adoption-plan.md):
+With Initiatives 1–30 complete (including Desktop UI/UX SOTA Unification `UI-WS1 → UI-WS6` at **`workbench.db v12`**), active Beta-1 SOTA hardening is tracked in [docs/ruminations/polish-beta-1-sota-ruminations.md](ruminations/polish-beta-1-sota-ruminations.md), with remaining deferred roadmap items below:
 
 ### A. Optional / Parallel — `B-2A`
 1. **Flashcards E10 & Live Picker Cache:** Graduate Flashcards plugin styling onto semantic Paper/Chalk tokens and add `graph-changed` cache invalidation to `PluginKnowledgePicker`.
