@@ -1,0 +1,397 @@
+/* ============================================================
+ * CENTRALIZED 6-VOICE SEMANTIC TYPOGRAPHY (text-behaviour.md)
+ * Every classroom and companion surface binds to one canonical role.
+ *
+ * Cascade architecture:
+ *   ZONE A (@layer components) — standalone Chalk & Sky voice & chrome roles.
+ *     Layered so Tailwind @layer utilities (`leading-[1.55]`, `tracking-normal`,
+ *     `max-w-[68ch]`, `text-[...]`) override them cleanly without !important.
+ *   ZONE B (unlayered) — third-party overrides for KaTeX (unlayered katex.min.css)
+ *     and Streamdown descendant utility classes (`text-3xl`, `text-sm`, `flex`).
+ * ============================================================ */
+
+@layer components {
+	/* 1. Landmarks & Titles */
+	.lh-title {
+		font-family: var(--font-title);
+		font-size: var(--lh-size-title);
+		font-weight: var(--lh-heading-weight, 600);
+		line-height: 1.3;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
+		font-variant-ligatures: var(--lh-prose-ligatures, normal);
+		font-feature-settings: var(--lh-prose-features, "calt" 1, "liga" 1);
+	}
+
+	.lh-hero {
+		font-family: var(--font-title);
+		font-size: var(--lh-size-hero);
+		font-weight: var(--lh-heading-weight, 600);
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
+		font-variant-ligatures: var(--lh-prose-ligatures, normal);
+		font-feature-settings: var(--lh-prose-features, "calt" 1, "liga" 1);
+	}
+
+	/* Fixed-chrome sheet/dialog titles (insulated from classroom readingSize) */
+	.lh-chrome-title {
+		font-family: var(--font-title);
+		font-weight: var(--lh-heading-weight, 600);
+		letter-spacing: -0.015em;
+		text-wrap: balance;
+	}
+
+	.font-title {
+		font-weight: var(--lh-heading-weight, 600);
+	}
+
+	/* Operate-mode Chrome Hierarchy Roles (consumed across UI-WS2..WS5) */
+	.lh-chrome-group {
+		font-family: var(--font-title);
+		font-size: var(--lh-chrome-group-size, 1rem);
+		font-weight: var(--lh-heading-weight, 600);
+		line-height: 1.35;
+		letter-spacing: -0.01em;
+		color: var(--chalk);
+		text-wrap: balance;
+	}
+
+	.lh-chrome-item {
+		font-family: var(--font-ui);
+		font-size: var(--lh-chrome-item-size, 0.875rem);
+		font-weight: 500;
+		line-height: 1.4;
+		color: var(--chalk);
+	}
+
+	.lh-chrome-meta {
+		font-family: var(--font-ui);
+		font-size: var(--lh-chrome-meta-size, 0.8125rem);
+		font-weight: 400;
+		line-height: 1.45;
+		color: var(--dust);
+	}
+
+	/* 2. Teacher Voice (Board Prose) */
+	.lh-prose {
+		font-family: var(--font-prose);
+		font-size: var(--lh-prose-size);
+		line-height: var(--lh-prose-leading);
+		letter-spacing: var(--lh-prose-tracking, 0.005em);
+		text-wrap: pretty;
+		font-variant-ligatures: var(--lh-prose-ligatures, normal);
+		font-feature-settings: var(--lh-prose-features, "calt" 1, "liga" 1);
+	}
+
+	/* Subordinate reference/curtain-drop drawer scale (Thinking traces, PDF & Research
+	   briefs, "Where you stand" strand map, "From your Sky", collapsed plugin workers):
+	   keeps Teacher font (--font-teacher) for KaTeX & reading harmony while stepping
+	   body and Markdown headings cleanly below main board prose so backstage/reference
+	   drawers never overpower the Teacher's spoken voice. */
+	.lh-drawer-prose,
+	.lh-brief-prose {
+		--lh-prose-size: var(--lh-size-side-prose);
+		--lh-prose-leading: 1.56;
+		--lh-size-h1: calc(var(--lh-size-side-prose) * 1.18);
+		--lh-size-h2: calc(var(--lh-size-side-prose) * 1.09);
+		--lh-size-h3: var(--lh-size-side-prose);
+	}
+
+	/* 3. Active Demand (Prompts) & Unified Board Options */
+	.lh-prompt {
+		font-family: var(--font-teacher);
+		font-size: var(--lh-size-prompt);
+		font-weight: var(--lh-heading-weight, 600);
+		line-height: 1.42;
+		letter-spacing: -0.01em;
+		text-wrap: pretty;
+		font-variant-ligatures: var(--lh-prose-ligatures, normal);
+		font-feature-settings: var(--lh-prose-features, "calt" 1, "liga" 1);
+	}
+
+	.lh-option {
+		font-family: var(--font-teacher);
+		font-size: var(--lh-size-option);
+		line-height: 1.5;
+		font-variant-ligatures: var(--lh-prose-ligatures, normal);
+		font-feature-settings: var(--lh-prose-features, "calt" 1, "liga" 1);
+	}
+
+	/* 4. Student Voice (100% --ink, exact size parity live -> submitted) */
+	.lh-student {
+		font-family: var(--font-student);
+		font-size: var(--lh-size-student);
+		line-height: 1.6;
+		letter-spacing: var(--lh-prose-tracking, 0.005em);
+		color: var(--ink);
+		font-variant-ligatures: var(--lh-prose-ligatures, normal);
+		font-feature-settings: var(--lh-prose-features, "calt" 1, "liga" 1);
+	}
+
+	.lh-student-input,
+	.lh-input {
+		font-family: var(--font-student);
+		font-size: var(--lh-size-student);
+		line-height: 1.35;
+		color: var(--ink);
+		caret-color: var(--ink);
+		touch-action: manipulation;
+		font-variant-ligatures: var(--lh-prose-ligatures, normal);
+		font-feature-settings: var(--lh-prose-features, "calt" 1, "liga" 1);
+	}
+
+	/* Proportional ruled notebook input: baseline rules scale with student font size. */
+	.lh-student-ruled {
+		font-family: var(--font-student);
+		font-size: var(--lh-size-student);
+		line-height: var(--lh-ruled-step, 33px);
+		color: var(--ink);
+		caret-color: var(--ink);
+		touch-action: manipulation;
+		font-variant-ligatures: var(--lh-prose-ligatures, normal);
+		font-feature-settings: var(--lh-prose-features, "calt" 1, "liga" 1);
+		background-image: repeating-linear-gradient(
+			to bottom,
+			transparent 0,
+			transparent var(--lh-ruled-line-y, 32px),
+			var(--line) var(--lh-ruled-line-y, 32px),
+			var(--line) var(--lh-ruled-step, 33px)
+		);
+	}
+
+	/* Student interior thinking: true-italic Google Sans fallback over Student voice + --ink
+	   (Google Sans Flex ships normal-only, so prioritizing Google Sans avoids browser faux-oblique). */
+	.lh-thinking {
+		font-family: var(--font-google-sans), var(--font-student);
+		font-size: var(--lh-size-aside);
+		font-style: italic;
+		line-height: 1.6;
+		color: color-mix(in oklab, var(--ink) 88%, var(--chalk));
+		font-variant-ligatures: var(--lh-prose-ligatures, normal);
+		font-feature-settings: var(--lh-prose-features, "calt" 1, "liga" 1);
+	}
+
+	/* 5. Asides, Whispers, Dividers & Fold Summaries */
+	.lh-aside {
+		font-family: var(--font-aside);
+		font-size: var(--lh-size-aside);
+		font-style: italic;
+		line-height: 1.55;
+		color: var(--dust);
+		text-wrap: pretty;
+		font-variant-ligatures: var(--lh-prose-ligatures, normal);
+		font-feature-settings: var(--lh-prose-features, "calt" 1, "liga" 1);
+	}
+
+	/* 6. Code, Technical & Tabular Numerals */
+	.lh-code,
+	.lh-data {
+		font-family: var(--font-code);
+		font-variant-numeric: tabular-nums;
+		font-variant-ligatures: var(--lh-code-ligatures, normal);
+		font-feature-settings: var(--lh-code-features, "calt" 1, "liga" 1);
+	}
+
+	/* 7. Maps & Sketches (Shantell Sans default — Appearance overridable) */
+	.lh-sketch {
+		font-family: var(--font-sketch);
+	}
+}
+
+/* ============================================================
+ * ZONE B — Unlayered Third-Party Overrides (Streamdown & KaTeX)
+ * Deliberately UNLAYERED so they beat:
+ *   1. Unlayered `katex/dist/katex.min.css` (.katex { font-size: 1.21em })
+ *   2. Streamdown's Tailwind @layer utilities (`text-3xl`, `text-sm`, `flex`)
+ *      on descendant elements inside Markdown prose.
+ * ============================================================ */
+
+.lh-prose :where(strong, b) {
+	color: var(--lh-ink-strong);
+	font-weight: var(--lh-bold-weight, 650);
+}
+
+.lh-prose :where(em, i) {
+	color: var(--lh-ink-italic);
+}
+
+/* Preserve student ink on emphasized words inside student turns, thinking
+   notes, and inked option chips (never snap *italic* or **bold** back to
+   Teacher chalk/black). */
+.lh-student :where(strong, b, em, i),
+.lh-thinking :where(strong, b, em, i),
+.lh-prose.text-inherit :where(strong, b, em, i),
+[class*="text-[var(--ink)]"] .lh-prose :where(strong, b, em, i),
+[class*="text-[var(--ink)]"] :where(strong, b, em, i) {
+	color: inherit;
+}
+
+/* Markdown lists indent from the prose edge (24px = pl-6). */
+.lh-prose :where(ul, ol) {
+	padding-left: 1.5rem;
+}
+
+/* Tamed modular heading ladder: strictly more air above than below so
+   headings bind visually to the section they introduce. Explicit specificity
+   ensures Streamdown utility classes never invert h2/h3 sizes. */
+.lh-prose :is(h1, h2, h3, h4, h5, h6) {
+	font-family: var(--font-title);
+	font-weight: var(--lh-heading-weight, 600);
+	line-height: 1.25;
+	letter-spacing: -0.015em;
+	text-wrap: balance;
+	margin-top: 1.55em;
+	margin-bottom: 0.45em;
+}
+
+.lh-prose :is(h1, h2, h3, h4, h5, h6):first-child {
+	margin-top: 0;
+}
+
+.lh-prose :is(h1) { font-size: var(--lh-size-h1); }
+.lh-prose :is(h2) { font-size: var(--lh-size-h2); }
+.lh-prose :is(h3) { font-size: var(--lh-size-h3); }
+.lh-prose :is(h4, h5, h6) { font-size: var(--lh-prose-size); }
+
+/* Symmetrical paragraph & passage rhythm: zero outer bleed inside a
+   Streamdown passage so the parent transcript stack owns uniform spacing
+   around tool asides, cards, and turns (never bigger gap before than after). */
+.lh-prose :where(p, li) {
+	text-wrap: pretty;
+}
+
+.lh-source-passage .lh-prose > :first-child,
+.lh-source-passage .lh-prose > div > :first-child {
+	margin-top: 0;
+}
+
+.lh-source-passage .lh-prose > :last-child,
+.lh-source-passage .lh-prose > div > :last-child {
+	margin-bottom: 0;
+}
+
+/* Optical KaTeX calibration: KaTeX ships with 1.21em (designed for 10pt
+   Computer Modern), which jumps abruptly inside 18px Source Serif 4 prose.
+   1.04em matches surrounding x-height smoothly and keeps line spacing calm. */
+.katex {
+	font-size: var(--lh-math-inline-scale, 1.04em);
+	line-height: 1.2;
+}
+
+.katex-display {
+	overflow-x: auto;
+	overflow-y: hidden;
+	margin: var(--lh-gap-prose, 0.95em) 0;
+}
+
+.katex-display > .katex {
+	font-size: var(--lh-math-display-scale, 1.12em);
+	line-height: 1.35;
+}
+
+/* ============================================================
+ * Chrome melt (owner wave, 2026-09-19) — tables and code blocks stop
+ * being boxes: blocks read as part of the message.
+ * ============================================================ */
+
+/* Shared code-only shaping policy: ligatures default ON and toggle cleanly
+   through Appearance. Prose and diagrams never read these code tokens. */
+[data-streamdown="inline-code"],
+[data-streamdown="code-block"] :is(pre, code) {
+	font-family: var(--font-code);
+	font-variant-ligatures: var(--lh-code-ligatures, normal);
+	font-feature-settings: var(--lh-code-features, "calt" 1, "liga" 1);
+}
+/* Optical inline code sizing: 0.86em matches surrounding x-height cleanly. */
+[data-streamdown="inline-code"] {
+	font-size: var(--lh-code-inline-scale, 0.86em);
+	line-height: 1.35;
+}
+[data-streamdown="code-block"] :is(pre, code) {
+	font-size: var(--lh-size-code-block);
+	line-height: 1.62;
+	font-variant-numeric: tabular-nums;
+}
+/* Inline code shares only the block surface, keeping its inline geometry. */
+[data-streamdown="inline-code"],
+[data-streamdown="code-block"] {
+	border: 1px solid var(--border);
+	background: color-mix(in oklab, var(--background) 86%, black);
+}
+[data-streamdown="code-block"] {
+	border-radius: 0.75rem;
+	padding: 0.375rem;
+}
+.light [data-streamdown="inline-code"],
+.light [data-streamdown="code-block"] {
+	background: color-mix(in oklab, var(--background) 96%, black);
+}
+[data-streamdown="code-block-header"] {
+	display: none;
+}
+[data-streamdown="code-block-body"] {
+	border: 0;
+	background: transparent;
+	padding: 0.75rem 1rem;
+}
+
+/* Tables: hairline row rules + header underline, and a full outer border. */
+[data-streamdown="table"] {
+	border: 1px solid var(--border);
+	width: fit-content;
+	font-size: var(--lh-prose-size);
+}
+[data-streamdown="table"] :where(th, td) {
+	font-size: inherit;
+}
+[data-streamdown="table"] :where(th, td):not(:first-child) {
+	border-left: 1px solid var(--border);
+}
+[data-streamdown="table-header"] {
+	background: transparent;
+	border-bottom: 1px solid var(--border);
+}
+[data-streamdown="table-body"] [data-streamdown="table-row"] {
+	border-bottom: 1px solid var(--border);
+}
+
+/* Punctuation glue (components/md-nobreak.ts): keep punctuation directly
+   touching inline code or inline math glued on the same line, and let the
+   group scroll horizontally if wider than the column. */
+[data-session-surface] .lh-nobreak {
+	display: inline-block;
+	max-width: 100%;
+	overflow-x: auto;
+	overflow-y: hidden;
+	white-space: nowrap;
+	vertical-align: baseline;
+	baseline-source: first;
+}
+[data-session-surface] .lh-nobreak [data-streamdown="inline-code"],
+[data-session-surface] .lh-nobreak .katex {
+	max-width: none;
+	overflow: visible;
+}
+[data-session-surface] .lh-nobreak:has(.katex) {
+	padding: 0.5em 0.2em;
+	margin: -0.5em -0.2em;
+	max-width: calc(100% + 0.4em);
+}
+[data-session-surface] .lh-nobreak .katex {
+	padding: 0;
+	margin: 0;
+}
+
+/* Upstream #909: prevent long inline code identifiers and multi-base inline KaTeX
+   expressions from pushing prose columns into horizontal scroll traps. */
+[data-session-surface] [data-streamdown="inline-code"] {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+[data-session-surface] .katex-html > .base {
+	display: inline-block;
+}
+[data-session-surface] .katex {
+	white-space: normal;
+}

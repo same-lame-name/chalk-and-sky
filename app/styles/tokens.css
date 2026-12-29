@@ -1,0 +1,353 @@
+/*
+ * THE SKIN — wave 5 + Centralized 6-Voice Typography Architecture.
+ * Design tokens, the single place to restyle the app.
+ */
+
+/* Focus hygiene: keep pointer clicks ring-free, keep keyboard :focus-visible
+   rings calm and rounded on controls, and never paint a boxy browser rectangle
+   around inner textareas/inputs whose outer classroom shell owns focus styling. */
+*:focus:not(:focus-visible) {
+	outline: none;
+}
+
+:where(button, a, summary, select, [role="button"], [tabindex]:not([tabindex="-1"]), input[type="checkbox"], input[type="radio"], input[type="range"]):focus-visible,
+html[data-input="keys"] :where(button, a, summary, select, [role="button"], [tabindex]:not([tabindex="-1"]), input[type="checkbox"], input[type="radio"], input[type="range"]):focus-visible {
+	outline: 2px solid color-mix(in oklab, var(--ink) 58%, transparent);
+	outline-offset: 2px;
+}
+
+:where([tabindex="-1"]):focus,
+:where([tabindex="-1"]):focus-visible {
+	outline: none;
+}
+
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, [contenteditable="true"]):focus,
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, [contenteditable="true"]):focus-visible {
+	outline: none;
+}
+
+/* Browser surfaces carry the design (P9): ink caret, ink-wash selection. */
+html {
+	caret-color: var(--ink);
+	accent-color: var(--ink);
+}
+::selection {
+	background: var(--ink-wash);
+}
+
+/* Palette (Default Chalk theme literals; tests/themes.test.ts pins them
+   equal to themeVars(DEFAULT_THEME)). */
+:root,
+.dark {
+	color-scheme: dark;
+	--radius: 8px;
+	--background: #1d211f;
+	--foreground: #ece8df;
+	--card: #242a26;
+	--card-foreground: #ece8df;
+	--popover: #242a26;
+	--popover-foreground: #ece8df;
+	--primary: #ece8df;
+	--primary-foreground: #1d211f;
+	--secondary: #242a26;
+	--secondary-foreground: #ece8df;
+	--muted: #242a26;
+	--muted-foreground: #aba79e;
+	--accent: #323834;
+	--accent-foreground: #ece8df;
+	--destructive: #f08a7e;
+	--border: #343936;
+	--input: #6e7771;
+	--ring: var(--ink);
+	--lh-accent: var(--ink);
+	--lh-line-strong: #ece8df;
+	--lh-ink-strong: #ece8df;
+	--lh-ink-italic: #ece8df;
+	--lh-ink-code: #e2d3a4;
+	--lh-error: #f08a7e;
+	--lh-success: #8fd3a4;
+	--lh-warning: #e7c273;
+	/* Centralized classroom typography defaults (src/core/typography.ts). */
+	--lh-prose-size: 18px;
+	--lh-prose-leading: 1.64;
+	--lh-prose-tracking: 0em;
+	--lh-col-w: min(92%, calc(var(--lh-prose-size, 18px) * 39));
+	--lh-ui-scale: 1;
+	--lh-ui-micro: calc(11.5px * var(--lh-ui-scale, 1));
+	--lh-ui-meta: calc(12.5px * var(--lh-ui-scale, 1));
+	--lh-ui-body: calc(13.5px * var(--lh-ui-scale, 1));
+	--lh-ui-group: calc(15.5px * var(--lh-ui-scale, 1));
+	--lh-chrome-group-size: var(--lh-ui-group);
+	--lh-chrome-item-size: var(--lh-ui-body);
+	--lh-chrome-meta-size: var(--lh-ui-meta);
+	--lh-chrome-micro-size: var(--lh-ui-micro);
+	--lh-icon-stroke: 1.75;
+	--lh-heading-weight: 600;
+	--lh-bold-weight: 650;
+	--lh-code-ligatures: normal;
+	--lh-code-features: "calt" 1, "liga" 1;
+	--lh-prose-ligatures: normal;
+	--lh-prose-features: "calt" 1, "liga" 1;
+	--lh-size-title: clamp(22px, 27.4px, 34px);
+	--lh-size-hero: clamp(32px, 40.5px, 46px);
+	--lh-size-h1: 28.8px;
+	--lh-size-h2: 24.5px;
+	--lh-size-h3: 21.2px;
+	--lh-size-prompt: 20.9px;
+	--lh-size-option: 17.3px;
+	--lh-size-student: 17.3px;
+	--lh-size-aside: 15.3px;
+	--lh-size-activity: clamp(0.8125rem, calc(var(--lh-prose-size, 18px) * 0.76), 0.9375rem);
+	--lh-activity-row-min-h: 2rem;
+	--lh-size-code-block: 15.1px;
+	--lh-size-side-prose: 15.8px;
+	--lh-size-side-student: 14.4px;
+	--lh-size-chain-statement: 15.3px;
+	--lh-ruled-step: 33px;
+	--lh-ruled-line-y: 32px;
+	--lh-math-inline-scale: 1.04em;
+	--lh-math-display-scale: 1.12em;
+	--lh-code-inline-scale: 0.86em;
+	--lh-gap-tight: 9px;
+	--lh-gap-activity-group: 0.25rem;
+	--lh-gap-activity-to-prose: 0.5rem;
+	--lh-gap-prose: 15.3px;
+	--lh-gap-aside: 13.5px;
+	--lh-gap-turn: 27px;
+	/* Centralized streaming artifact placeholder heights (ChalkWaveSlot + plugins).
+	   Fluid clamp(rem, dvh, rem) bounds keep desktop and future mobile viewports aligned
+	   without brittle hardcoded pixel locks. */
+	--lh-slot-visual-h: clamp(12rem, 34dvh, 22rem);
+	--lh-slot-demo-h: clamp(16rem, 46dvh, 27.5rem);
+	--lh-slot-demo-compact-h: clamp(12rem, 32dvh, 18.75rem);
+	--lh-slot-demo-standard-h: clamp(16rem, 46dvh, 27.5rem);
+	--lh-slot-demo-tall-h: clamp(20rem, 60dvh, 36.25rem);
+	--lh-slot-image-h: clamp(10rem, 28dvh, 16rem);
+	--lh-slot-diagram-h: clamp(10rem, 26dvh, 15rem);
+	--lh-slot-score-h: clamp(7.5rem, 18dvh, 11rem);
+	--lh-slot-caption-h: 2.125rem;
+	--lh-slot-max-h: 60dvh;
+	/* Unified Exhibit Stage height bands & matte surfaces (Initiative 20 — Zero-CLS Media Contract).
+	   Viewport- and column-bounded so 390px portrait phones, 844×390 landscape phones,
+	   1440p laptops, 4K displays, and 200% zoom all keep balanced museum-plate scale. */
+	--lh-stage-compact-h: min(50dvh, clamp(10.5rem, 28dvh, 17rem));
+	--lh-stage-standard-h: min(58dvh, 82vw, clamp(14rem, 43dvh, 28.5rem));
+	--lh-stage-tall-h: min(64dvh, clamp(18rem, 54dvh, 35rem));
+	--exhibit-canvas: color-mix(in oklab, var(--board-raised) 70%, var(--board));
+	--exhibit-paper-plate: #faf8f2;
+	--exhibit-chalk-plate: #222724;
+	/* The classroom roles (revamp 2026-11-20): derived by themeVars from the
+	   same 12 theme keys. Chalk literals; tests pin them to themeVars. */
+	--board: #1d211f;
+	--board-raised: #242a26;
+	--board-deep: #151917;
+	--chalk: #ece8df;
+	--chalk-soft: #d3d0c8;
+	--dust: #aba79e;
+	--dust-faint: #9d9a91;
+	--line: #343936;
+	--line-strong: #6e7771;
+	--ink: #aabafa;
+	--ink-wash: rgba(170, 186, 250, 0.18);
+	--on-ink: #1d211f;
+	--tick: #8fd3a4;
+	--miss: #f08a7e;
+	--caution: #e7c273;
+	/* Chat diagrams (Pele): bind to Chalk & Sky classroom tokens so Paper,
+	   Chalk, and custom themes cascade into SVGs without re-rendering. */
+	--pele-bg: var(--board);
+	--pele-fg: var(--chalk);
+	--pele-muted: var(--dust);
+	--pele-line: var(--chalk-soft);
+	--pele-surface: var(--board-raised);
+	--pele-surface-alt: var(--accent);
+	--pele-border: var(--line-strong);
+	--pele-accent: var(--ink);
+	--pele-font: var(--font-sketch);
+	--pele-font-mono: var(--font-code);
+	--pele-radius: var(--radius);
+}
+
+/* The light variant: colors come from the active light theme (inline on <html>).
+   Prose leading and tracking remain strictly theme-invariant for 0.00px Paper <-> Chalk stability. */
+.light {
+	color-scheme: light;
+}
+
+/* Pointer-aware touch target floor for classroom activity rows & folds
+   (Initiative 19 — satisfies Apple HIG 44x44pt & WCAG 2.5.8 AAA without
+   inflating narrow desktop split-screen mouse rows). */
+@media (pointer: coarse) {
+	:root {
+		--lh-activity-row-min-h: 2.75rem;
+	}
+}
+
+/* Central ink contract for native browser controls & text inputs */
+input,
+textarea,
+[contenteditable="true"] {
+	caret-color: var(--ink);
+}
+
+select {
+	accent-color: var(--ink);
+	color-scheme: inherit;
+}
+
+select option {
+	background-color: var(--board-raised);
+	color: var(--chalk);
+}
+
+select option:checked {
+	background-color: var(--ink-wash);
+	color: var(--ink);
+}
+
+/* CMU Serif bold (titles) — bundled local file, no CDN dependency. */
+@font-face {
+	font-family: "lh-cmu";
+	src: url("/fonts/cmunbx.ttf") format("truetype");
+	font-weight: 400 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Metric-matched local fallback faces for Google fonts not yet in Next.js's
+   Capsize table (eliminates Next.js fallback warnings and cold-load FOUT
+   line-box reflow across Google Sans, Google Sans Flex, and Iosevka Charon Mono). */
+@font-face {
+	font-family: "Google Sans Fallback";
+	src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
+	size-adjust: 99.31%;
+	ascent-override: 97.68%;
+	descent-override: 29.2%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Google Sans Flex Fallback";
+	src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
+	size-adjust: 99.88%;
+	ascent-override: 97.11%;
+	descent-override: 29.03%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Iosevka Charon Mono Fallback";
+	src: local("Courier New"), local("Liberation Mono");
+	size-adjust: 83.32%;
+	ascent-override: 122.42%;
+	descent-override: 32.41%;
+	line-gap-override: 0%;
+}
+
+@theme inline {
+	/* The modular type ladder — each size carries its own line-height.
+	   All 6 runtime font voices live in the non-inline @theme block below so
+	   utilities (`font-prose`, `font-title`, `font-ui`, `font-sans`,
+	   `font-mono`, `font-teacher`, `font-student`, `font-aside`, `font-code`)
+	   always read live Appearance variables instead of baking in defaults. */
+	--text-xs: 0.75rem;
+	--text-xs--line-height: 1.4;
+	--text-sm: 0.875rem;
+	--text-sm--line-height: 1.4;
+	--text-base: 1rem;
+	--text-base--line-height: 1.45;
+	--text-lg: 1.125rem;
+	--text-lg--line-height: 1.45;
+	--text-xl: 1.375rem;
+	--text-xl--line-height: 1.4;
+	--text-2xl: 1.75rem;
+	--text-2xl--line-height: 1.3;
+	--text-3xl: 2.25rem;
+	--text-3xl--line-height: 1.25;
+	/* Radii ladder — 4/8/12/16 multiples of the 4px base. */
+	--radius-sm: 4px;
+	--radius-md: 8px;
+	--radius-lg: 12px;
+	--radius-xl: 16px;
+	--radius: 8px;
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-line-strong: var(--lh-line-strong);
+	--color-error: var(--lh-error);
+	--color-success: var(--lh-success);
+	--color-warning: var(--lh-warning);
+}
+
+* {
+	border-color: var(--color-border);
+}
+
+body {
+	background: var(--color-background);
+	color: var(--color-foreground);
+	font-family: var(--font-ui);
+}
+
+@layer base {
+	svg.lucide {
+		stroke-width: var(--lh-icon-stroke, 1.75);
+	}
+}
+
+@theme inline {
+	--color-sidebar: var(--card);
+}
+
+/* Runtime 6-voice font contracts: Appearance overrides every voice live on
+   <html>. Non-inline @theme ensures Tailwind utilities (`font-prose`,
+   `font-title`, `font-ui`, `font-sans`, `font-mono`, `font-teacher`,
+   `font-student`, `font-aside`, `font-code`) always read runtime variables. */
+@theme {
+	--font-teacher: var(--font-literata), Georgia, Cambria, serif;
+	--font-prose: var(--font-literata), Georgia, Cambria, serif;
+	--font-title: var(--font-literata), Georgia, Cambria, serif;
+	--font-aside: var(--font-literata), Georgia, Cambria, serif;
+	--font-student: var(--font-google-sans-flex), var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
+	--font-ui: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
+	--font-sans: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
+	--font-code: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+	--font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+	--font-sketch: var(--font-shantell), var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ============================================================
+ * MOTION INTUITION CONTRACT (vision.md Principle 9, core/motion-contract.ts)
+ * ============================================================ */
+:root {
+	--lh-ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
+	--lh-ease-exit: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--lh-ease-glide: cubic-bezier(0.38, 0, 0.22, 1);
+	--lh-dur-micro: 140ms;
+	--lh-dur-close: 240ms;
+	--lh-dur-panel: 300ms;
+	--lh-dur-open: 300ms;
+	--lh-dur-artifact: 240ms;
+	--lh-dur-curtain: 180ms;
+	--lh-dur-reduced: 120ms;
+	--lh-dur-wipe: 320ms;
+	--lh-dur-route: 160ms;
+	--lh-dur-sheet: var(--lh-dur-panel);
+	--lh-dur-card: var(--lh-dur-close);
+	--lh-dur-notice: 950ms;
+}

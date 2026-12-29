@@ -1,0 +1,106 @@
+@import url("./assets/fonts/fonts.css");
+
+.rich-code-blocks {
+  /* Resolve at each mount so both existing and cached SVGs follow live theme
+     changes. Mask/paint-server subtrees keep their frozen original variables. */
+  --rich-code-blocks-black: var(--chalk, currentColor);
+  --rich-code-blocks-carbon: var(--chalk, currentColor);
+  --rich-code-blocks-hydrogen: var(--dust, currentColor);
+  color: var(--chalk, inherit);
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+/* Honor the host SDK [data-plate-tone] contract when an exhibit flips onto an
+   opposite-light plate (warm Paper in Chalk mode or dark Chalk in Paper mode). */
+[data-plate-tone="paper"] .rich-code-blocks,
+[data-plate-tone="paper"].rich-code-blocks {
+  --rich-code-blocks-black: #26231e;
+  --rich-code-blocks-carbon: #26231e;
+  --rich-code-blocks-hydrogen: #555148;
+  color: #26231e;
+  color-scheme: light;
+}
+[data-plate-tone="chalk"] .rich-code-blocks,
+[data-plate-tone="chalk"].rich-code-blocks {
+  --rich-code-blocks-black: #ece8df;
+  --rich-code-blocks-carbon: #ece8df;
+  --rich-code-blocks-hydrogen: #c9c4b8;
+  color: #ece8df;
+  color-scheme: dark;
+}
+.rich-code-blocks > pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* Host <ExhibitStage> owns the matte framing, padding, mist veil, crossfade,
+   and vector zoom overlay. Keep rendered SVGs cleanly contained inline
+   without horizontal scrollbars. */
+.rich-code-blocks--rendered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  overflow: visible;
+}
+.rich-code-blocks--rendered > svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.rich-code-blocks--rendered[data-language="tikz"] > svg {
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+}
+.rich-code-blocks--rendered[data-language="smiles"] > svg {
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+}
+.rich-code-blocks--error {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line, rgba(127, 127, 127, 0.25));
+  background: var(--board-raised, transparent);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  text-align: left;
+  width: 100%;
+}
+[data-exhibit-stage] .rich-code-blocks--error {
+  border: 0;
+  background: transparent;
+  padding: 0.25rem 0;
+}
+.rich-code-blocks--error-title {
+  margin: 0;
+  color: var(--miss, currentColor);
+  font-weight: 500;
+}
+.rich-code-blocks--error-details {
+  margin-top: 0.45rem;
+}
+.rich-code-blocks--error-details > summary {
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.75rem;
+  color: var(--dust, currentColor);
+}
+.rich-code-blocks--error-details > pre {
+  margin: 0.45rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--board, transparent);
+  overflow-x: auto;
+  font-family: var(--font-code, monospace);
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

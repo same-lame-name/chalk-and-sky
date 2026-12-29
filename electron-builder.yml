@@ -1,0 +1,68 @@
+appId: com.chalkandsky.app
+productName: Chalk & Sky
+directories:
+  buildResources: build
+  output: dist
+asar: true
+asarUnpack:
+  - build/icon.ico
+  - build/icon.png
+files:
+  # Exclude everything first so electron-builder's dependency collector does not
+  # duplicate the entire production node_modules tree into app.asar alongside extraResources.
+  - "!**/*"
+  - electron/**/*
+  - build/icon.ico
+  - build/icon.png
+  - package.json
+  # BEGIN GENERATED ELECTRON RUNTIME DEPS (managed by scripts/sync-electron-deps.mjs)
+  - node_modules/argparse/**/*
+  - node_modules/builder-util-runtime/**/*
+  - node_modules/debug/**/*
+  - node_modules/electron-updater/**/*
+  - node_modules/fs-extra/**/*
+  - node_modules/graceful-fs/**/*
+  - node_modules/jose/**/*
+  - node_modules/js-yaml/**/*
+  - node_modules/jsonfile/**/*
+  - node_modules/lazy-val/**/*
+  - node_modules/lodash.escaperegexp/**/*
+  - node_modules/lodash.isequal/**/*
+  - node_modules/ms/**/*
+  - node_modules/sax/**/*
+  - node_modules/semver/**/*
+  - node_modules/tiny-typed-emitter/**/*
+  - node_modules/universalify/**/*
+  # END GENERATED ELECTRON RUNTIME DEPS
+extraResources:
+  - from: .next/standalone
+    to: server/standalone
+    filter:
+      - "**/*"
+      - ".next/**/*"
+      - "!**/*.map"
+  - from: .next/standalone/node_modules
+    to: server/standalone/node_modules
+    filter:
+      - "**/*"
+      - "!**/*.map"
+  - from: electron/server-title-guard.cjs
+    to: server-title-guard.cjs
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: dir
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: "Chalk-and-Sky-Setup-${version}.${ext}"
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Chalk & Sky
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico

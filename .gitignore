@@ -1,0 +1,54 @@
+node_modules/
+data/
+.next/
+*.log
+.DS_Store
+*.tsbuildinfo
+# Local environment secrets; example templates may be committed.
+.env
+.env.*
+!.env.example
+!.env.*.example
+.memory/
+SCOPE.md
+# raw real-data import sources (user directive 2026-09-13: never commit)
+real-data-extraction/
+dist/
+# Generated offline authoring-skill download (dev/build preparation).
+/public/plugin-authoring/
+
+# Generated app-owned plugin packages and transactional staging.
+/core-plugins/
+/.core-plugins-*/
+
+# dev auth/keys store (auth-keys wave): repo-root auth.json — secrets never committed
+auth.json
+chatgpt-credentials.json*
+github-copilot-credentials.json*
+xai-credentials.json*
+
+# dev-fresh & smoke-data scratch copies: disposable per launch
+.fresh-data/
+.smoke-run/
+smoke-data/workbench.db-wal
+smoke-data/workbench.db-shm
+
+# Plugin generated SDKs, build outputs, and runtime data
+**/.sdk/
+**/dist/
+/core-plugin-data/
+
+# Python bytecode
+**/__pycache__/
+*.py[cod]
+
+# Local archives
+*.zip
+
+# JVM crash dumps (e.g. coding-questions Java runner)
+hs_err_pid*.log
+
+# Opt-in live eval reports & local eval auth/settings (npm run eval:live)
+eval-report.json
+.eval/
+

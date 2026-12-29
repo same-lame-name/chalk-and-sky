@@ -1,0 +1,169 @@
+/* Cross-message Tier 3 proximity grouping (Initiative 19 Law 5):
+   When a Tier 3 steer row (PDF/research arrival brief) lands directly above
+   another Tier 3 steer row or a wake turn opening with an ActivityRunBlock /
+   live presence row, tighten their interval to --lh-gap-activity-group (4px)
+   while keeping full --lh-gap-prose separation from prose and pedagogical cards. */
+[data-board-activity-row] + [data-board-activity-row],
+[data-board-activity-row] + .is-assistant:has(> :first-child > :first-child:is([data-board-activity-row], [data-board-activity-group], [data-testid="teacher-presence"])) {
+	margin-top: calc(var(--lh-gap-activity-group) - var(--lh-gap-prose));
+}
+
+/* Thin dark native scrollbar (app-wide): dark thumb, transparent track. */
+* {
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-border) transparent;
+}
+
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--color-border);
+	border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--color-muted-foreground);
+}
+
+/* App-wide shell navigation clearance (Option 2A):
+   <AppNavigationBar /> lives ONCE in AppShell at immutable coordinates
+   (desktop left: 16px, top: 16px; mobile left: 56px, top: 10px) so Back/Forward
+   arrows NEVER shift pixels across room switches. Room headers reserve this
+   exact left slot via `.lh-nav-clearance` instead of mounting their own arrows. */
+:root {
+	--lh-nav-clearance: 5.75rem;
+	--lh-focus-stage-top: max(1.5rem, calc(env(titlebar-area-height, 0px) + 0.75rem));
+}
+@media (max-width: 759px) {
+	:root {
+		--lh-nav-clearance: 7.75rem;
+	}
+}
+.lh-nav-clearance {
+	padding-left: var(--lh-nav-clearance);
+}
+@media (max-width: 759px) {
+	.lh-electron[data-lh-platform="darwin"] .lh-nav-bar-slot {
+		left: calc(3.5rem + var(--lh-traffic-lights-width) / var(--lh-zoom));
+	}
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Electron merged chrome (owner, 2026-09-17).
+   ───────────────────────────────────────────────────────────────────────── */
+.lh-electron .lh-drag {
+	-webkit-app-region: drag;
+}
+.lh-electron .lh-no-drag {
+	-webkit-app-region: no-drag;
+}
+.lh-electron .lh-drag :is(button, input, textarea, select, a, summary, [contenteditable]) {
+	-webkit-app-region: no-drag;
+}
+.lh-electron {
+	--lh-zoom: 1;
+}
+.lh-electron[data-lh-platform="darwin"] {
+	--lh-traffic-lights-width: 92px;
+	--lh-traffic-lights-height: 60px;
+	--lh-focus-stage-top: max(1.5rem, calc(38px / var(--lh-zoom, 1) + 0.5rem));
+}
+@media (max-width: 759px) {
+	.lh-electron[data-lh-platform="darwin"] .lh-lights-gutter {
+		padding-left: calc(var(--lh-traffic-lights-width) / var(--lh-zoom));
+	}
+}
+.lh-electron[data-lh-platform="darwin"] .lh-closed-toggle {
+	margin-left: calc(var(--lh-traffic-lights-width) / var(--lh-zoom));
+}
+.lh-electron[data-lh-platform="darwin"] .lh-native-window-clearance {
+	padding-left: calc(0.75rem + max(0px, calc(92px / var(--lh-zoom) - var(--lh-header-left, 0px))));
+}
+.lh-electron:is([data-lh-platform="win32"], [data-lh-platform="linux"]) {
+	--lh-wco-right: max(0px, calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw)));
+	--lh-focus-stage-top: max(1.5rem, calc(env(titlebar-area-height, 36px) + 0.75rem));
+}
+/* Full-viewport surfaces (e.g. Draw on Home) place their top controls cleanly
+   below the 36px OS caption strip rather than crowding window buttons on one row. */
+.lh-electron [data-full-viewport-surface="true"] {
+	--lh-surface-wco-top: env(titlebar-area-height, 36px);
+	--lh-surface-wco-right: 0px;
+}
+.lh-electron:is([data-lh-platform="win32"], [data-lh-platform="linux"]) .lh-wco-gutter {
+	padding-right: calc(var(--lh-header-pr, 0.75rem) + var(--lh-wco-right, 0px));
+}
+.lh-electron:is([data-lh-platform="win32"], [data-lh-platform="linux"]) .lh-wco-top-clearance {
+	padding-top: calc(env(titlebar-area-height, 36px) + 0.5rem);
+}
+.lh-electron .lh-wco-floating {
+	right: calc(0.5rem + var(--lh-wco-right, 0px));
+	max-width: max(0px, calc(100% - 5.5rem - var(--lh-wco-right, 0px)));
+}
+.lh-electron[data-lh-platform="darwin"] .lh-plugin-graph-closed {
+	top: max(2.75rem, calc(44px / var(--lh-zoom)));
+}
+
+.lh-plugin-scroll {
+	scrollbar-width: none;
+	overscroll-behavior: contain;
+}
+.lh-plugin-scroll::-webkit-scrollbar {
+	display: none;
+}
+
+/* Source-message arrival: a brief, static theme-colored spotlight. */
+.lh-source-passage {
+	scroll-margin-top: 1rem;
+}
+.lh-source-highlight {
+	background-color: color-mix(in oklab, var(--ink-wash) 75%, transparent);
+	outline: 1px solid color-mix(in oklab, var(--ink) 38%, transparent);
+	border-radius: 0.375rem;
+}
+
+/* Chain-table offscreen rows skip layout/paint until scrolled into view.
+   Transcript rows deliberately do NOT use content-visibility:auto (Initiative 18
+   Law 3): tail-first SSR pagination caps mounted rows, and removing CSS inflation
+   guarantees 0px scroll-up jumps and exact jumpToTarget landing coordinates. */
+.lh-chain-block {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 44px;
+}
+
+/* Theatre-curtain room readiness dissolve: holds warm board canvas while
+   dock reserve and pre-paint scroll settle, then dissolves cleanly in one
+   serene 180ms opacity crossfade (same landing for fast and slow rooms). */
+.lh-room-curtain {
+	transition: opacity var(--lh-dur-curtain) var(--lh-ease-arrive);
+}
+
+/* Smooth fade-in for the delayed room loader badge (appears only if load >= 150ms). */
+.lh-room-loader-badge {
+	transition: opacity var(--lh-dur-micro) var(--lh-ease-arrive);
+}
+
+/* Serene entrance/exit crossfade for full-session overlays (PlanPopup, MermaidOverlay). */
+.lh-overlay-surface {
+	transition: opacity 160ms var(--lh-ease-arrive), transform 160ms var(--lh-ease-arrive);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lh-room-loader-badge,
+	.lh-overlay-surface {
+		transition: opacity var(--lh-dur-reduced) linear;
+		transform: none;
+	}
+}
+
+html[data-lh-reduced-motion="true"] .lh-room-loader-badge,
+html[data-lh-reduced-motion="true"] .lh-overlay-surface {
+	transition: opacity var(--lh-dur-reduced) linear;
+	transform: none;
+}

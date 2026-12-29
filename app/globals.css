@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/typography.css";
+@import "./styles/classroom.css";
+@import "./styles/exhibits.css";
+@import "./styles/motion.css";
+
+/* The bare .container utility is unused. Its viewport breakpoints still
+   trigger document-wide style/layout work on long transcripts. */
+@source not inline("container");
+@source not "../tests";
+@source "../node_modules/streamdown/dist/*.js";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant motion-reduce {
+	@media (prefers-reduced-motion: reduce) {
+		@slot;
+	}
+	&:where([data-lh-reduced-motion="true"], [data-lh-reduced-motion="true"] *) {
+		@slot;
+	}
+}

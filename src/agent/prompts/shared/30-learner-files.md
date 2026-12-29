@@ -1,0 +1,3 @@
+## Learner files (desktop local disk)
+
+For unattached local files the learner names on desktop without an exact path, find it yourself with `find` (or `ls` to orient, `grep` to search inside, `read` for text/images, `pdf` for local PDFs) instead of asking them to paste contents: paths resolve against their home directory (or configured allowed folders when restricted). All read-only. Never scan local disk for a source that is already attached as study material — use `read_material` for attached materials. In Lesson, Practice, and Skip Challenge, use `show_image` to display an unattached local image file inline as-is (use `read` to inspect it yourself).

@@ -1,0 +1,153 @@
+import React from "react";
+(globalThis as Record<string, unknown>).React = React;
+
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import {
+	CoverageMenuBody,
+	fetchGraphRead,
+	ringFill,
+	type SessionCoverage,
+} from "../components/extraction-coverage.tsx";
+
+/**
+ * The extraction-coverage surfaces (extraction-UX redesign, owner-locked
+ * dispatch 2026-09-24): the sidebar context-menu block (numbers + the
+ * manual Extract affordance) and the chat top bar's ring meter. The pure
+ * folds and the presentational bodies are pinned here; the live fetch
+ * chains (menu-open read, the 2s running poll, the turn-settle bump, the
+ * settings signal) are Playwright's beat.
+ */
+
+function coverage(over: Partial<SessionCoverage> = {}): SessionCoverage {
+	return {
+		totalMessages: 12,
+		coveredCount: 7,
+		uncoveredCount: 5,
+		coveredTokens: 30_000,
+		uncoveredTokens: 2_048,
+		running: false,
+		lastFoldedAt: null,
+		...over,
+	};
+}
+
+describe("fetchGraphRead — one truth with the extraction trigger (2026-10-02)", () => {
+	// The meter's denominator MUST be the number the server's
+	// effectiveSettings gate waits for. The old hand-rolled fallback
+	// read the raw delta and guessed `?? 4096` — a stale pre-setting-era
+	// constant — so an unset budget filled the ring at half the truth
+	// (owner repro: 6k shown full, extraction correctly silent at the then-
+	// factory 8192). The 2026-10-13 ruling restored the factory to 4096 (more
+	// frequent graph updates); the LAW is unchanged — the denominator is the
+	// factory the same core resolver serves, never a hand-rolled constant.
+	const stub = (payload: unknown, ok = true) => {
+		const real = globalThis.fetch;
+		globalThis.fetch = (async () =>
+				new Response(JSON.stringify(payload), { status: ok ? 200 : 500 })) as typeof fetch;
+		return () => {
+			globalThis.fetch = real;
+		};
+	};
+
+	it("an absent graph section denominates at the factory 4096 — never a hand-rolled constant, never a missing ring", async () => {
+		const restore = stub({ settings: { version: 1 } });
+		const read = await fetchGraphRead();
+		restore();
+		assert.deepEqual(read, { enabled: true, chunkTokens: 4096 });
+	});
+
+	it("the owner repro shape — graph section present, budget never written — is the factory", async () => {
+		const restore = stub({ settings: { version: 1, graph: { enabled: true } } });
+		const read = await fetchGraphRead();
+		restore();
+		assert.equal(read?.chunkTokens, 4096, "the record lacks the key: factory, not a stale constant");
+	});
+
+	it("first boot (settings null) resolves factory — the ring shows, at the true budget", async () => {
+		const restore = stub({ settings: null });
+		const read = await fetchGraphRead();
+		restore();
+		assert.deepEqual(read, { enabled: true, chunkTokens: 4096 });
+	});
+
+	it("a custom budget rides through verbatim", async () => {
+		const restore = stub({ settings: { version: 1, graph: { enabled: true, extractionChunkTokens: 2000 } } });
+		const read = await fetchGraphRead();
+		restore();
+		assert.equal(read?.chunkTokens, 2000);
+	});
+
+	it("fetch failure → null → no ring", async () => {
+		const restore = stub({}, false);
+		const read = await fetchGraphRead();
+		restore();
+		assert.equal(read, null);
+	});
+});
+
+describe("ringFill (the donut's fold, pure)", () => {
+	it("fills uncovered/chunk, clamped to [0,1]", () => {
+		assert.equal(ringFill(0, 4096), 0);
+		assert.equal(ringFill(2048, 4096), 0.5);
+		assert.equal(ringFill(4096, 4096), 1);
+		assert.equal(ringFill(999_999, 4096), 1, "past the threshold reads full, never >1");
+	});
+
+	it("a non-positive threshold reads zero (never NaN, never a fake full)", () => {
+		assert.equal(ringFill(2048, 0), 0);
+		assert.equal(ringFill(2048, -5), 0);
+	});
+});
+
+describe("CoverageMenuBody — the context-menu Sky block", () => {
+	it("renders human Sky readiness copy + Add to Sky action, hiding raw counts by default", () => {
+		const html = renderToStaticMarkup(
+			<CoverageMenuBody coverage={coverage()} extracting={false} onExtract={() => {}} />,
+		);
+		assert.ok(html.includes('data-testid="ctx-coverage"'), "the block carries its testid");
+		assert.ok(html.includes("Ready to add to your Sky"));
+		assert.ok(html.includes(">Add to Sky</button>"));
+		assert.ok(!html.includes("tok uncovered"), "raw tokens stay behind Developer Mode");
+		assert.ok(!html.includes("unextracted"), "extraction jargon is retired");
+		assert.ok(!html.includes('disabled=""'), "an uncovered lesson can be added");
+	});
+
+	it("shows raw token/message detail only when devMode is enabled", () => {
+		const html = renderToStaticMarkup(
+			<CoverageMenuBody coverage={coverage()} extracting={false} devMode onExtract={() => {}} />,
+		);
+		assert.match(html, /2k tok · 5 msgs/);
+	});
+
+	it("caught up: quiet 'In your Sky' status without a dead disabled button", () => {
+		const html = renderToStaticMarkup(
+			<CoverageMenuBody
+				coverage={coverage({ uncoveredTokens: 0, uncoveredCount: 0 })}
+				extracting={false}
+				onExtract={() => {}}
+			/>,
+		);
+		assert.ok(html.includes("In your Sky"));
+		assert.ok(!html.includes('data-testid="ctx-extract"'), "no dead disabled button when already in Sky");
+	});
+
+	it("running: the pulse line + 'Adding…', disabled to prevent double-fire", () => {
+		const html = renderToStaticMarkup(
+			<CoverageMenuBody coverage={coverage({ running: true })} extracting={false} onExtract={() => {}} />,
+		);
+		assert.ok(html.includes('data-testid="ctx-coverage-running"'));
+		assert.match(html, /Adding to your Sky…/);
+		assert.ok(html.includes(">Adding…</button>"));
+		assert.ok(html.includes("disabled"), "no double-fire");
+	});
+
+	it("optimistic (click-pending, server not yet saying running): same running shape", () => {
+		const html = renderToStaticMarkup(
+			<CoverageMenuBody coverage={coverage()} extracting onExtract={() => {}} />,
+		);
+		assert.ok(html.includes('data-testid="ctx-coverage-running"'), "the optimistic state shows at once");
+		assert.match(html, />Adding…</);
+	});
+});

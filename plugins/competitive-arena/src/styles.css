@@ -1,0 +1,5 @@
+/* Competitive Arena — modular stylesheet bundled into dist/styles.css via esbuild. */
+@import "./styles/base.css";
+@import "./styles/dashboard.css";
+@import "./styles/round-and-charts.css";
+@import "./styles/cards-and-settings.css";

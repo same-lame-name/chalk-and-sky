@@ -1,0 +1,449 @@
+/*
+ * Competitive Arena — classroom role stylesheet (REVAMP-SPEC §6.2 Item 8).
+ * Reads only host role tokens (plugins/README-styling.md): --board,
+ * --board-raised, --board-deep, --chalk, --chalk-soft, --dust, --dust-faint,
+ * --line, --line-strong, --ink, --ink-wash, --on-ink, --tick, --miss, --caution,
+ * and fonts --font-prose, --font-sans, --font-mono.
+ */
+
+.ca-root {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	max-width: 100%;
+	color: var(--chalk);
+	font-family: var(--font-sans, system-ui, sans-serif);
+	font-size: 15px;
+	line-height: 1.45;
+}
+
+.ca-root button,
+.ca-root input,
+.ca-root textarea {
+	font: inherit;
+	color: inherit;
+}
+
+.ca-root button {
+	cursor: pointer;
+}
+
+.ca-dashboard {
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	overflow: hidden;
+	box-sizing: border-box;
+	background: var(--board);
+}
+
+.ca-body-host {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 0;
+	min-height: 0;
+	overflow: hidden;
+}
+
+.ca-body-scroll {
+	flex: 1 1 0;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 24px 24px 24px;
+}
+
+@media (max-width: 760px) {
+	.ca-body-scroll {
+		padding: 20px 16px 24px;
+	}
+}
+
+.ca-tabular {
+	font-variant-numeric: tabular-nums;
+}
+
+.ca-mono {
+	font-family: var(--font-mono, ui-monospace, monospace);
+	font-variant-numeric: tabular-nums;
+}
+
+.ca-muted {
+	color: var(--dust);
+	margin: 0;
+	font-size: 14px;
+}
+
+.ca-error {
+	color: var(--miss);
+	font-size: 14px;
+	margin: 0 0 12px;
+}
+
+.ca-error:empty {
+	display: none;
+}
+
+/* Header — exact geometry parity with BoardTitleBlock in Lesson & Practice */
+.ca-dash-header {
+	display: flex;
+	flex-shrink: 0;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 16px 40px 14px;
+	margin: 0;
+	border-bottom: 1px solid color-mix(in oklab, var(--line) 60%, transparent);
+	position: relative;
+	z-index: 20;
+}
+
+@media (max-width: 1023px) {
+	.ca-dash-header {
+		padding: 16px 24px 14px;
+	}
+}
+
+.ca-dash-title-wrap {
+	min-width: 0;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.ca-dash-title-block {
+	position: relative;
+	display: inline-block;
+	max-width: 100%;
+	padding-bottom: 14px;
+}
+
+.ca-dash-title {
+	margin: 0;
+	font-family: var(--font-prose, Georgia, serif);
+	font-weight: 600;
+	font-size: 28px;
+	line-height: 1.15;
+	letter-spacing: -0.015em;
+	color: var(--chalk);
+}
+
+.ca-title-underline {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 100%;
+	height: 10px;
+	display: block;
+	color: color-mix(in oklab, var(--chalk) 55%, transparent);
+	pointer-events: none;
+}
+
+.ca-title-underline .ca-sk {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	vector-effect: non-scaling-stroke;
+}
+
+.ca-dash-sub {
+	margin: 6px 0 0;
+	color: var(--dust);
+	font-size: 14px;
+}
+
+.ca-header-right {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-shrink: 0;
+}
+
+.ca-header-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: 32px;
+	padding: 0 10px;
+	border-radius: 8px;
+	border: 1px solid var(--line);
+	background: transparent;
+	color: var(--dust);
+	font-family: var(--font-mono, ui-monospace, monospace);
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: 400;
+	white-space: nowrap;
+	transition: border-color 140ms ease, color 140ms ease;
+}
+
+.ca-header-btn:hover {
+	border-color: var(--line-strong);
+	color: var(--chalk);
+}
+
+.ca-header-btn .ca-ui-icon {
+	width: 14px;
+	height: 14px;
+	stroke-width: 2;
+}
+
+.ca-header-btn .ca-kbd {
+	font-family: var(--font-mono, ui-monospace, monospace);
+	font-size: 10px;
+	line-height: 14px;
+	padding: 2px 4px;
+	border-radius: 4px;
+	border: 1px solid var(--line);
+	background: transparent;
+	color: var(--dust-faint);
+}
+
+.ca-header-btn-icon {
+	width: 32px;
+	padding: 0;
+}
+
+.ca-lobby-intro {
+	margin: 0;
+	font-family: var(--font-prose, Georgia, serif);
+	font-size: 18px;
+	line-height: 1.6;
+	color: var(--chalk-soft);
+}
+
+/* Single-stage underline tabs */
+.ca-tabs {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	border-bottom: 1px solid var(--line);
+}
+
+.ca-tab {
+	position: relative;
+	border: 0;
+	background: transparent;
+	padding: 0 0 10px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--dust);
+	transition: color 140ms ease;
+}
+
+.ca-tab:hover {
+	color: var(--chalk-soft);
+}
+
+.ca-tab[aria-selected="true"] {
+	color: var(--chalk);
+}
+
+.ca-tab[aria-selected="true"]::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -1px;
+	height: 2px;
+	border-radius: 999px;
+	background: var(--ink);
+}
+
+.ca-stage-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.ca-stage-section {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.ca-stage-heading {
+	margin: 0;
+	font-family: var(--font-prose, Georgia, serif);
+	font-style: italic;
+	font-size: 17px;
+	font-weight: 500;
+	color: var(--chalk);
+}
+
+.ca-tool {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 38px;
+	padding: 0 12px;
+	border-radius: 10px;
+	border: 1px solid var(--line);
+	background: transparent;
+	color: var(--dust);
+	font-size: 14px;
+	font-weight: 500;
+	transition: border-color 140ms ease, color 140ms ease;
+}
+
+.ca-tool:hover,
+.ca-tool[aria-expanded="true"] {
+	border-color: var(--line-strong);
+	color: var(--chalk);
+}
+
+.ca-tool[aria-pressed="true"] {
+	border-color: var(--ink);
+	color: var(--chalk);
+}
+
+.ca-kbd {
+	font-family: var(--font-mono, ui-monospace, monospace);
+	font-size: 11.5px;
+	line-height: 1.2;
+	color: var(--dust-faint);
+	border: 1px solid var(--line);
+	border-radius: 5px;
+	padding: 1px 5px;
+}
+
+.ca-ui-icon {
+	flex: none;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.75;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.ca-mark {
+	flex: none;
+	display: block;
+}
+
+.ca-mark .ca-sk {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+
+.ca-mark-tick {
+	color: var(--tick);
+}
+
+.ca-mark-not-yet {
+	color: var(--miss);
+}
+
+.ca-mark-caution,
+.ca-mark-set-aside {
+	color: var(--caution);
+}
+
+/* Widen P4 checklist popover */
+.ca-widen-popover {
+	position: absolute;
+	right: 0;
+	top: calc(100% + 8px);
+	z-index: 40;
+	width: 310px;
+	max-width: calc(100vw - 32px);
+	border-radius: 12px;
+	border: 1px solid var(--line);
+	background-color: var(--board-raised);
+	color: var(--chalk);
+	opacity: 1;
+	visibility: visible;
+	isolation: isolate;
+	transform: translateZ(0);
+	padding: 12px 14px;
+	box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.45);
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.ca-widen-popover-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: 12.5px;
+	color: var(--dust);
+}
+
+.ca-widen-check {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 6px 8px;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: background-color 140ms ease;
+}
+
+.ca-widen-check:hover {
+	background: color-mix(in oklab, var(--chalk) 6%, transparent);
+}
+
+.ca-widen-check input {
+	margin-top: 3px;
+	accent-color: var(--ink);
+}
+
+.ca-widen-check b {
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--chalk);
+}
+
+.ca-widen-check small {
+	display: block;
+	font-size: 12.5px;
+	color: var(--dust);
+	line-height: 1.35;
+}
+
+.ca-widen-popover-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding-top: 6px;
+	border-top: 1px solid var(--line);
+}
+
+.ca-root :where(button, a, summary):focus-visible {
+	outline: 2px solid color-mix(in oklab, var(--ink) 58%, transparent);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ca-root *,
+	.ca-root *::before,
+	.ca-root *::after {
+		transition-duration: 0.001ms !important;
+		animation: none !important;
+	}
+}
+
+html[data-lh-reduced-motion="true"] .ca-root *,
+html[data-lh-reduced-motion="true"] .ca-root *::before,
+html[data-lh-reduced-motion="true"] .ca-root *::after {
+	transition-duration: 0.001ms !important;
+	animation: none !important;
+}
+

@@ -1,0 +1,81 @@
+{
+	"version": 1,
+	"general": {
+		"developerMode": false,
+		"showTeacherThinking": false
+	},
+	"claudeCode": {
+		"enabled": false
+	},
+	"antigravity": {
+		"enabled": true,
+		"permissionMode": "turbo"
+	},
+	"agent": {
+		"graphTools": {
+			"enabled": true
+		},
+		"fileAccess": {
+			"restricted": false,
+			"folders": []
+		}
+	},
+	"appearance": {
+		"theme": "paper",
+		"colors": {
+			"accent": "#7c5ce6"
+		},
+		"fontFamily": null,
+		"studentFont": null,
+		"codeFont": "Fira Code",
+		"titleFont": "match-teacher",
+		"uiFont": null,
+		"sketchFont": null,
+		"proseFontSize": 18,
+		"readingWidth": "wide",
+		"reducedMotion": false,
+		"mdRendering": {
+			"boldWeight": 650
+		}
+	},
+	"models": {
+		"strong": {
+			"model": {
+				"provider": "antigravity",
+				"id": "gemini-4-neon"
+			},
+			"thinkingLevel": "low"
+		},
+		"cheap": {
+			"model": {
+				"provider": "deepseek",
+				"id": "deepseek-flash"
+			},
+			"thinkingLevel": "low"
+		},
+		"vision": {
+			"model": {
+				"provider": "deepseek",
+				"id": "deepseek-flash"
+			},
+			"thinkingLevel": "high"
+		}
+	},
+	"graph": {
+		"enabled": true,
+		"rendering": true
+	},
+	"curricula": {
+		"defaultView": "atlas"
+	},
+	"embeddings": {
+		"enabled": true,
+		"provider": "google",
+		"model": "gemini-embedding-001",
+		"scopes": {
+			"sky": true,
+			"curricula": true,
+			"materials": true
+		}
+	}
+}

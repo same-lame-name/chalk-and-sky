@@ -1,0 +1,605 @@
+/* Dock variant swap — quick fade/rise on deliberate expansion; calm opacity-only
+   settle when landing tucked while the learner is reading above (zero upward kick
+   fighting downward shell shrink, zero glowing ink flash). */
+@keyframes dock-variant-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.dock-variant {
+	animation: dock-variant-in var(--lh-dur-card) var(--lh-ease-arrive);
+}
+
+.lh-dock-tuck-in {
+	animation: lh-crossfade var(--lh-dur-micro) var(--lh-ease-arrive);
+}
+
+/* ============================================================
+ * Session status — the braille spinner (the one working indicator)
+ * ============================================================ */
+
+@keyframes braille-frame {
+	0%,
+	10% {
+		opacity: 1;
+	}
+
+	10.001%,
+	100% {
+		opacity: 0;
+	}
+}
+
+.braille-frame {
+	animation: braille-frame 800ms linear infinite;
+	opacity: 0;
+}
+
+.braille-frame[data-frame="0"] {
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.braille-frame {
+		animation: none;
+	}
+}
+
+html[data-lh-reduced-motion="true"] .braille-frame {
+	animation: none;
+}
+
+@keyframes settings-pop {
+	from {
+		opacity: 0;
+		scale: 0.98;
+	}
+	to {
+		opacity: 1;
+		scale: 1;
+	}
+}
+
+.settings-dialog-pop {
+	animation: settings-pop var(--lh-dur-card) var(--lh-ease-arrive);
+}
+
+/* Pure-CSS luminous text shimmer (replaces Framer Motion runtime) */
+@keyframes lh-shimmer {
+	from {
+		background-position: 100% center;
+	}
+	to {
+		background-position: 0% center;
+	}
+}
+
+.lh-shimmer-text {
+	background-size: 250% 100%, auto;
+	background-repeat: no-repeat, padding-box;
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+	background-image:
+		linear-gradient(
+			90deg,
+			transparent calc(50% - var(--spread, 28px)),
+			var(--chalk, var(--color-foreground)),
+			transparent calc(50% + var(--spread, 28px))
+		),
+		linear-gradient(
+			var(--dust, var(--color-muted-foreground)),
+			var(--dust, var(--color-muted-foreground))
+		);
+	animation: lh-shimmer var(--shimmer-dur, 2s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lh-shimmer-text {
+		animation: none;
+		background-image: none;
+		color: var(--dust, var(--color-muted-foreground));
+	}
+}
+
+html[data-lh-reduced-motion="true"] .lh-shimmer-text {
+	animation: none;
+	background-image: none;
+	color: var(--dust, var(--color-muted-foreground));
+}
+
+/* TeacherPresence phrase crossfade (pure opacity — zero vertical jitter) */
+.lh-presence-swap {
+	animation: lh-crossfade var(--lh-dur-micro) var(--lh-ease-arrive);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lh-presence-swap {
+		animation: lh-crossfade var(--lh-dur-reduced) linear;
+	}
+}
+
+html[data-lh-reduced-motion="true"] .lh-presence-swap {
+	animation: lh-crossfade var(--lh-dur-reduced) linear;
+}
+
+.graph-chrome-fade-in {
+	animation: lh-crossfade var(--lh-dur-micro) var(--lh-ease-arrive);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.graph-chrome-fade-in {
+		animation: none;
+	}
+}
+
+html[data-lh-reduced-motion="true"] .graph-chrome-fade-in {
+	animation: none;
+}
+
+@keyframes lh-card-enter {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.lh-card-enter {
+	animation: lh-card-enter var(--lh-dur-card) var(--lh-ease-arrive);
+}
+
+/* Auto-title polish: subtle chalk breathing while naming, calm 240ms chalk-settle
+   + gentle --ink-wash bloom when the refined title lands (zero layout shift). */
+@keyframes lh-title-naming {
+	0%,
+	100% {
+		opacity: 0.72;
+	}
+	50% {
+		opacity: 0.44;
+	}
+}
+
+.lh-title-naming {
+	animation: lh-title-naming 1.6s ease-in-out infinite;
+}
+
+@keyframes lh-title-settle {
+	from {
+		opacity: 0;
+		transform: translateY(2px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.lh-title-settle {
+	animation: lh-title-settle 420ms var(--lh-ease-arrive);
+}
+
+@keyframes lh-title-bloom {
+	0% {
+		background-color: color-mix(in oklab, var(--ink-wash) 75%, transparent);
+	}
+	100% {
+		background-color: transparent;
+	}
+}
+
+.lh-title-bloom {
+	animation: lh-title-bloom 900ms var(--lh-ease-arrive);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lh-title-naming {
+		animation: none;
+		opacity: 0.68;
+	}
+	.lh-title-settle {
+		animation: lh-crossfade 180ms linear;
+	}
+	.lh-title-bloom {
+		animation: none;
+	}
+}
+
+html[data-lh-reduced-motion="true"] .lh-title-naming {
+	animation: none;
+	opacity: 0.68;
+}
+
+html[data-lh-reduced-motion="true"] .lh-title-settle {
+	animation: lh-crossfade 180ms linear;
+}
+
+html[data-lh-reduced-motion="true"] .lh-title-bloom {
+	animation: none;
+}
+
+@keyframes lh-step-arrival-fade {
+	0%,
+	55% {
+		background-color: color-mix(in oklab, var(--ink-wash) 60%, transparent);
+		box-shadow: 0 0 0 6px color-mix(in oklab, var(--ink-wash) 60%, transparent);
+	}
+	100% {
+		background-color: transparent;
+		box-shadow: 0 0 0 6px transparent;
+	}
+}
+
+.lh-step-arrival {
+	border-radius: 6px;
+	animation: lh-step-arrival-fade 2.1s var(--lh-ease-arrive) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lh-step-arrival {
+		animation: none;
+		background-color: color-mix(in oklab, var(--ink-wash) 50%, transparent);
+		box-shadow: 0 0 0 6px color-mix(in oklab, var(--ink-wash) 50%, transparent);
+	}
+}
+
+html[data-lh-reduced-motion="true"] .lh-step-arrival {
+	animation: none;
+	background-color: color-mix(in oklab, var(--ink-wash) 50%, transparent);
+	box-shadow: 0 0 0 6px color-mix(in oklab, var(--ink-wash) 50%, transparent);
+}
+
+@keyframes lh-sketch-draw {
+	from {
+		stroke-dashoffset: 1;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+.lh-sketch-circle-in {
+	stroke-dasharray: 1;
+	stroke-dashoffset: 0;
+	animation: lh-sketch-draw 380ms var(--lh-ease-arrive) both;
+}
+
+.lh-mark-draw path {
+	stroke-dasharray: 1;
+	stroke-dashoffset: 0;
+	animation: lh-sketch-draw 180ms var(--lh-ease-arrive) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lh-sketch-circle-in {
+		animation: none;
+		stroke-dasharray: none;
+	}
+	.lh-mark-draw path {
+		stroke-dasharray: none;
+		animation: lh-crossfade var(--lh-dur-reduced) linear both;
+	}
+}
+
+html[data-lh-reduced-motion="true"] .lh-sketch-circle-in {
+	animation: none;
+	stroke-dasharray: none;
+}
+
+html[data-lh-reduced-motion="true"] .lh-mark-draw path {
+	stroke-dasharray: none;
+	animation: lh-crossfade var(--lh-dur-reduced) linear both;
+}
+
+/* Opacity-only route and board transitions (Initiative 18 Law 5 & @impeccable operate.md):
+   removing translateY eliminates vertical loader jiggle AND avoids creating a CSS transform
+   containing block on <main data-lh-route-stage> that would trap position:fixed loaders. */
+@keyframes lh-board-wipe {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes lh-route-enter {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.lh-board-wipe {
+	animation: lh-board-wipe var(--lh-dur-wipe) var(--lh-ease-arrive);
+}
+
+[data-session-find-root].lh-board-wipe {
+	animation: none;
+}
+
+html[data-lh-wipe="on"] [data-session-find-root].lh-board-wipe {
+	animation: lh-board-wipe var(--lh-dur-wipe) var(--lh-ease-arrive);
+}
+
+html[data-lh-route="on"] [data-lh-route-stage] {
+	animation: lh-route-enter var(--lh-dur-route) var(--lh-ease-arrive);
+}
+
+@keyframes lh-card-lift {
+	from {
+		opacity: 0;
+		transform: translateY(6px) scale(0.985);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+@keyframes lh-sheet-in {
+	from {
+		transform: translateX(24px);
+		opacity: 0;
+	}
+	to {
+		transform: translateX(0);
+		opacity: 1;
+	}
+}
+
+@keyframes lh-focus-stage-in {
+	from {
+		opacity: 0;
+		transform: scale(0.985) translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1) translateY(0);
+	}
+}
+
+@keyframes lh-focus-stage-out {
+	from {
+		opacity: 1;
+		transform: scale(1) translateY(0);
+	}
+	to {
+		opacity: 0;
+		transform: scale(0.988) translateY(3px);
+	}
+}
+
+@keyframes lh-fade-out {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
+
+.lh-sheet-in {
+	animation: lh-sheet-in var(--lh-dur-sheet) var(--lh-ease-glide);
+}
+
+.lh-card-lift {
+	animation: lh-card-lift var(--lh-dur-card) var(--lh-ease-arrive);
+}
+
+.lh-focus-backdrop-in {
+	animation: lh-crossfade var(--lh-dur-open) var(--lh-ease-arrive) both;
+}
+
+.lh-focus-backdrop-out {
+	animation: lh-fade-out 180ms var(--lh-ease-exit) forwards;
+}
+
+.lh-focus-stage-in {
+	animation: lh-focus-stage-in var(--lh-dur-open) var(--lh-ease-arrive) both;
+}
+
+.lh-focus-stage-out {
+	animation: lh-focus-stage-out 180ms var(--lh-ease-exit) forwards;
+}
+
+[data-fold="folded"] > [data-fold-summary] {
+	transition: color var(--lh-dur-close) var(--lh-ease-exit), background-color var(--lh-dur-close) var(--lh-ease-exit);
+}
+
+/* Voice dictation: GPU-composited real-RMS bar scale & quiet ink-wash arrival settle. */
+.lh-voice-bar {
+	height: 14px;
+	transform: scaleY(var(--lh-bar-scale, 0.2));
+	transform-origin: center;
+	transition: transform 75ms ease-out, opacity 75ms ease-out;
+}
+
+@keyframes lh-dictation-arrive {
+	0% {
+		border-color: color-mix(in oklab, var(--ink) 65%, transparent);
+		background-color: color-mix(in oklab, var(--ink) 10%, var(--board-raised));
+	}
+}
+
+.lh-dictation-arrived {
+	animation: lh-dictation-arrive 600ms var(--lh-ease-arrive);
+}
+
+@keyframes lh-notice-arrive {
+	0% {
+		opacity: 0;
+		transform: translateY(8px) scale(0.985);
+		border-color: color-mix(in oklab, var(--miss) 92%, transparent);
+		background-color: color-mix(in oklab, var(--miss) 26%, var(--board-raised));
+		box-shadow: 0 14px 36px -12px var(--lh-shadow-notice, color-mix(in oklab, var(--chalk) 28%, transparent)), 0 0 0 6px color-mix(in oklab, var(--miss) 32%, transparent);
+	}
+	22%,
+	44% {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+		border-color: color-mix(in oklab, var(--miss) 85%, transparent);
+		background-color: color-mix(in oklab, var(--miss) 22%, var(--board-raised));
+		box-shadow: 0 14px 36px -12px var(--lh-shadow-notice, color-mix(in oklab, var(--chalk) 28%, transparent)), 0 0 0 5px color-mix(in oklab, var(--miss) 24%, transparent);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+		border-color: color-mix(in oklab, var(--miss) 50%, var(--line));
+		background-color: color-mix(in oklab, var(--miss) 12%, var(--board-raised));
+		box-shadow: 0 12px 32px -12px var(--lh-shadow-notice, color-mix(in oklab, var(--chalk) 28%, transparent)), 0 0 0 0px transparent;
+	}
+}
+
+@keyframes lh-notice-arrive-reduced {
+	0% {
+		opacity: 0;
+		border-color: color-mix(in oklab, var(--miss) 75%, transparent);
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+.lh-notice-arrive {
+	animation: lh-notice-arrive var(--lh-dur-notice) var(--lh-ease-arrive) both;
+}
+
+@keyframes lh-crossfade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lh-board-wipe,
+	html[data-lh-wipe="on"] [data-session-find-root].lh-board-wipe,
+	html[data-lh-route="on"] [data-lh-route-stage],
+	.lh-card-lift,
+	.lh-sheet-in,
+	.lh-focus-backdrop-in,
+	.lh-focus-stage-in,
+	.lh-card-enter,
+	.dock-variant,
+	.settings-dialog-pop {
+		animation: lh-crossfade var(--lh-dur-reduced) linear both;
+	}
+	.lh-focus-backdrop-out,
+	.lh-focus-stage-out {
+		animation: lh-fade-out var(--lh-dur-reduced) linear forwards;
+	}
+	[data-lh-disclosure] {
+		transition: none !important;
+	}
+	.lh-voice-bar {
+		height: 5px;
+		transition: opacity 150ms linear;
+	}
+	.lh-dictation-arrived {
+		animation: none;
+		transition: border-color var(--lh-dur-reduced) linear;
+	}
+	.lh-notice-arrive {
+		animation: lh-notice-arrive-reduced var(--lh-dur-reduced) linear both;
+	}
+	[data-fold="folded"] > [data-fold-summary] {
+		transition: none;
+	}
+}
+
+html[data-lh-reduced-motion="true"] .lh-board-wipe,
+html[data-lh-reduced-motion="true"][data-lh-wipe="on"] [data-session-find-root].lh-board-wipe,
+html[data-lh-reduced-motion="true"][data-lh-route="on"] [data-lh-route-stage],
+html[data-lh-reduced-motion="true"] .lh-card-lift,
+html[data-lh-reduced-motion="true"] .lh-sheet-in,
+html[data-lh-reduced-motion="true"] .lh-focus-backdrop-in,
+html[data-lh-reduced-motion="true"] .lh-focus-stage-in,
+html[data-lh-reduced-motion="true"] .lh-card-enter,
+html[data-lh-reduced-motion="true"] .dock-variant,
+html[data-lh-reduced-motion="true"] .settings-dialog-pop {
+	animation: lh-crossfade var(--lh-dur-reduced) linear both;
+}
+html[data-lh-reduced-motion="true"] .lh-focus-backdrop-out,
+html[data-lh-reduced-motion="true"] .lh-focus-stage-out {
+	animation: lh-fade-out var(--lh-dur-reduced) linear forwards;
+}
+html[data-lh-reduced-motion="true"] [data-lh-disclosure] {
+	transition: none !important;
+}
+html[data-lh-reduced-motion="true"] .lh-voice-bar {
+	height: 5px;
+	transition: opacity 150ms linear;
+}
+html[data-lh-reduced-motion="true"] .lh-dictation-arrived {
+	animation: none;
+	transition: border-color var(--lh-dur-reduced) linear;
+}
+html[data-lh-reduced-motion="true"] .lh-notice-arrive {
+	animation: lh-notice-arrive-reduced var(--lh-dur-reduced) linear both;
+}
+html[data-lh-reduced-motion="true"] [data-fold="folded"] > [data-fold-summary] {
+	transition: none;
+}
+
+@keyframes lh-workbench-arrive {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.lh-workbench-enter {
+	animation: lh-workbench-arrive var(--lh-dur-route) var(--lh-ease-arrive);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lh-wave-cloud {
+		animation: none !important;
+	}
+	.lh-wave-content {
+		transform: none;
+		transition: opacity var(--lh-dur-reduced) linear;
+	}
+	.lh-wave-veil,
+	.lh-room-curtain {
+		transition: opacity var(--lh-dur-reduced) linear;
+	}
+	.lh-dock-tuck-in,
+	.lh-workbench-enter {
+		animation: none;
+	}
+}
+
+html[data-lh-reduced-motion="true"] .lh-wave-cloud {
+	animation: none !important;
+}
+html[data-lh-reduced-motion="true"] .lh-wave-content {
+	transform: none;
+	transition: opacity var(--lh-dur-reduced) linear;
+}
+html[data-lh-reduced-motion="true"] .lh-wave-veil,
+html[data-lh-reduced-motion="true"] .lh-room-curtain {
+	transition: opacity var(--lh-dur-reduced) linear;
+}
+html[data-lh-reduced-motion="true"] .lh-dock-tuck-in,
+html[data-lh-reduced-motion="true"] .lh-workbench-enter {
+	animation: none;
+}

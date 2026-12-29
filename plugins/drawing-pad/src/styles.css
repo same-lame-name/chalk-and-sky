@@ -1,0 +1,602 @@
+.drawing-pad-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--board, var(--background));
+  color: var(--chalk, var(--foreground));
+  font-family: var(--font-ui, inherit);
+}
+
+.drawing-pad-viewport {
+  position: absolute;
+  inset: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  outline: none;
+}
+
+.drawing-pad-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--line-strong, rgba(128, 128, 128, 0.25)) 1.15px, transparent 1.15px);
+  opacity: 0.65;
+}
+
+.drawing-pad-grid[hidden] {
+  display: none;
+}
+
+.drawing-pad-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+}
+
+.drawing-pad-settled {
+  pointer-events: none;
+  will-change: transform;
+}
+
+.drawing-pad-active {
+  cursor: crosshair;
+}
+
+/* World-pinned pasted / dropped reference image beneath ink */
+.drawing-pad-pasted-image {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  max-height: none;
+  border-radius: 10px;
+  border: 1px solid var(--line, var(--border));
+  transform-origin: 0 0;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.drawing-pad-pasted-image[hidden] {
+  display: none;
+}
+
+/* Live classroom reference card in shared world coordinates */
+.drawing-pad-reference {
+  --lh-prose-size: calc(14.5px * var(--lh-ui-scale, 1));
+  --lh-size-h1: calc(19px * var(--lh-ui-scale, 1));
+  --lh-size-h2: calc(17px * var(--lh-ui-scale, 1));
+  --lh-size-h3: calc(15.5px * var(--lh-ui-scale, 1));
+  --lh-gap-prose: 10px;
+  --lh-math-inline-scale: 1em;
+  --lh-math-display-scale: 1.04em;
+  overflow-wrap: break-word;
+}
+
+.drawing-pad-reference-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(380px, 34vw, 480px);
+  max-width: calc(100vw - 56px);
+  max-height: calc(100dvh - 128px);
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line, var(--border));
+  background: var(--board-raised, var(--card));
+  color: var(--chalk, var(--foreground));
+  font-family: var(--font-teacher, inherit);
+  box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.08);
+  transform-origin: 0 0;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  transition: opacity var(--lh-dur-close, 180ms) var(--lh-ease-exit, ease);
+}
+
+.drawing-pad-reference-layer[hidden] {
+  display: none;
+}
+
+.drawing-pad-reference-layer[data-dimmed="true"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* World-pinned card is pointer-events:none so display math must never show dead scrollbars;
+   fitReferenceOverflow() scales wide formulas cleanly inside the card measure. */
+.drawing-pad-reference .katex-display {
+  overflow: visible;
+  max-width: 100%;
+  margin: 0.65em 0;
+}
+
+.drawing-pad-reference pre {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.drawing-pad-reference .rich-code-blocks--rendered {
+  padding: 6px 0;
+  overflow: visible;
+}
+
+.drawing-pad-reference .rich-code-blocks--rendered > svg,
+.drawing-pad-reference [data-plugin-renderer] svg,
+.drawing-pad-reference [data-plugin-renderer] img {
+  max-width: 100% !important;
+  height: auto;
+}
+
+/* Shared classroom Drag-and-Drop halo */
+.drawing-pad-drop-overlay {
+  position: absolute;
+  inset: 14px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  border: 2px dashed var(--ink, var(--lh-accent, currentColor));
+  background: color-mix(in oklab, var(--ink-wash, rgba(99, 102, 241, 0.12)) 75%, var(--board, transparent));
+  pointer-events: none;
+}
+
+.drawing-pad-drop-overlay[hidden] {
+  display: none;
+}
+
+.drawing-pad-drop-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--ink, var(--lh-accent, currentColor)) 45%, var(--line, transparent));
+  background: var(--board-raised, var(--card));
+  color: var(--ink, var(--lh-accent, currentColor));
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.18);
+}
+
+/* Export-time offscreen reference styling */
+.drawing-pad-reference-export {
+  position: absolute;
+  left: -100000px;
+  top: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line, var(--border));
+  background: var(--board-raised, var(--card));
+  color: var(--chalk, var(--foreground));
+  font-family: var(--font-teacher, inherit);
+}
+
+.drawing-pad-reference-label {
+  margin-bottom: 6px;
+  font-family: var(--font-aside, var(--font-ui, inherit));
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--dust, var(--muted-foreground));
+}
+
+.drawing-pad-reference-question {
+  margin-bottom: 10px;
+  font-size: var(--lh-prose-size);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.drawing-pad-reference-context {
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--dust, var(--muted-foreground));
+  line-height: 1.5;
+}
+
+.drawing-pad-reference-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid var(--line, var(--border));
+  border-radius: 8px;
+  margin-top: 8px;
+  padding: 7px 11px;
+  font-size: 13px;
+}
+
+.drawing-pad-reference-mark {
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  margin-top: 3px;
+  border: 1.25px solid var(--dust, var(--muted-foreground));
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.drawing-pad-reference-mark[data-multiple="true"] {
+  border-radius: 3px;
+}
+
+/* Offscreen, content-visibility:auto never renders and collapses to its intrinsic
+   placeholder size; force visible across every reference descendant for export capture. */
+.drawing-pad-reference * {
+  content-visibility: visible !important;
+}
+
+/* The snapshot keeps each box's measured width while re-laying out at zoom 1;
+   filling the option row prevents a narrow shrink-wrapped label from wrapping. */
+.drawing-pad-reference-option-body {
+  flex-grow: 1;
+}
+
+.drawing-pad-reference-description {
+  font-size: 11px;
+  color: var(--dust, var(--muted-foreground));
+}
+
+.drawing-pad-reference-extra {
+  border-style: dashed;
+  color: var(--dust, var(--muted-foreground));
+}
+
+/* Top-left surface identity & contextual chips (drops below Electron 36px WCO on full-viewport surfaces) */
+.drawing-pad-top-left {
+  position: absolute;
+  top: calc(10px + var(--lh-surface-wco-top, 0px));
+  left: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawing-pad-top-left[hidden] {
+  display: none;
+}
+
+/* Top-right Done button (paired with host X cleanly below Electron 36px WCO on full-viewport surfaces) */
+.drawing-pad-closure {
+  position: absolute;
+  top: calc(10px + var(--lh-surface-wco-top, 0px));
+  right: calc(46px + var(--lh-surface-wco-right, 0px));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawing-pad-closure-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 4px;
+  font-family: var(--font-aside, var(--font-ui, inherit));
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--dust, var(--muted-foreground));
+}
+
+.drawing-pad-closure-status[data-has-ink="true"] {
+  color: var(--chalk-soft, var(--foreground));
+}
+
+.drawing-pad-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dust, var(--muted-foreground));
+  opacity: 0.45;
+}
+
+.drawing-pad-closure-status[data-has-ink="true"] .drawing-pad-status-dot {
+  background: var(--ink, var(--lh-accent, currentColor));
+  opacity: 1;
+}
+
+.drawing-pad-done {
+  height: 28px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--ink, var(--lh-accent, currentColor));
+  color: var(--on-ink, #ffffff);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.drawing-pad-done:hover {
+  opacity: 0.9;
+}
+
+.drawing-pad-root :where(.drawing-pad-done, .drawing-pad-btn, .drawing-pad-swatch, .drawing-pad-chip, .drawing-pad-cam-btn, .drawing-pad-reset):focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--ink, currentColor) 60%, transparent);
+  outline-offset: 2px;
+}
+
+/* Floating bottom-center Desk Pill */
+.drawing-pad-tools {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+  padding: 5px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong, var(--border));
+  background: var(--board-raised, var(--card));
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.2);
+}
+
+.drawing-pad-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.drawing-pad-divider {
+  width: 1px;
+  height: 18px;
+  margin: 0 3px;
+  background: var(--line, var(--border));
+  flex-shrink: 0;
+}
+
+.drawing-pad-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dust, var(--muted-foreground));
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.drawing-pad-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.drawing-pad-btn:hover:not(:disabled) {
+  background: var(--board-deep, rgba(128, 128, 128, 0.1));
+  color: var(--chalk, var(--foreground));
+}
+
+.drawing-pad-btn[data-active="true"] {
+  background: var(--ink-wash, rgba(99, 102, 241, 0.14));
+  border-color: color-mix(in oklab, var(--ink, var(--lh-accent, currentColor)) 45%, transparent);
+  color: var(--ink, var(--lh-accent, var(--foreground)));
+}
+
+.drawing-pad-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Keep Undo/Redo/Clear visually steady during active pen gestures while retaining native disabled guards. */
+.drawing-pad-tools[data-undo-gesture-lock] [data-testid="drawing-pad-undo"]:disabled,
+.drawing-pad-tools[data-redo-gesture-lock] [data-testid="drawing-pad-redo"]:disabled,
+.drawing-pad-tools[data-clear-gesture-lock] [data-testid="drawing-pad-clear"]:disabled {
+  opacity: 1;
+}
+
+.drawing-pad-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.drawing-pad-swatch:hover {
+  transform: scale(1.08);
+}
+
+.drawing-pad-swatch[data-active="true"] {
+  border-color: var(--chalk, var(--foreground));
+}
+
+.drawing-pad-swatch-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+}
+
+.drawing-pad-weight-dot {
+  display: block;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.drawing-pad-weight-fine {
+  width: 4px;
+  height: 4px;
+}
+
+.drawing-pad-weight-medium {
+  width: 7px;
+  height: 7px;
+}
+
+.drawing-pad-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line, var(--border));
+  background: var(--board-raised, var(--card));
+  color: var(--chalk-soft, var(--foreground));
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.drawing-pad-chip:hover {
+  border-color: var(--line-strong, var(--border));
+  color: var(--chalk, var(--foreground));
+}
+
+.drawing-pad-chip[hidden] {
+  display: none;
+}
+
+.drawing-pad-chip-icon {
+  display: inline-flex;
+  width: 13px;
+  height: 13px;
+}
+
+.drawing-pad-chip-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Dedicated bottom-right Camera Capsule [ - | 100% | + ] — isolated from
+   the centered Desk Pill so panning or zooming never shifts tool buttons. */
+.drawing-pad-camera {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 2px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong, var(--border));
+  background: var(--board-raised, var(--card));
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.2);
+  transition: opacity 150ms ease, border-color 150ms ease;
+}
+
+.drawing-pad-cam-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dust, var(--muted-foreground));
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.drawing-pad-cam-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.drawing-pad-cam-btn:hover:not(:disabled) {
+  background: var(--board-deep, rgba(128, 128, 128, 0.1));
+  color: var(--chalk, var(--foreground));
+}
+
+.drawing-pad-cam-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.drawing-pad-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-width: 48px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--chalk-soft, var(--foreground));
+  font: inherit;
+  font-size: var(--lh-ui-micro, 12px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.drawing-pad-reset:hover:not(:disabled) {
+  background: var(--board-deep, rgba(128, 128, 128, 0.1));
+  color: var(--chalk, var(--foreground));
+}
+
+.drawing-pad-reset:disabled {
+  color: var(--dust, var(--muted-foreground));
+  cursor: default;
+}
+
+@media (max-width: 780px) {
+  .drawing-pad-camera {
+    right: 12px;
+    bottom: 62px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawing-pad-reference-layer,
+  .drawing-pad-done,
+  .drawing-pad-btn,
+  .drawing-pad-swatch,
+  .drawing-pad-chip,
+  .drawing-pad-camera,
+  .drawing-pad-cam-btn,
+  .drawing-pad-reset {
+    transition: none;
+  }
+}
+
+html[data-lh-reduced-motion="true"] .drawing-pad-reference-layer,
+html[data-lh-reduced-motion="true"] .drawing-pad-done,
+html[data-lh-reduced-motion="true"] .drawing-pad-btn,
+html[data-lh-reduced-motion="true"] .drawing-pad-swatch,
+html[data-lh-reduced-motion="true"] .drawing-pad-chip,
+html[data-lh-reduced-motion="true"] .drawing-pad-camera,
+html[data-lh-reduced-motion="true"] .drawing-pad-cam-btn,
+html[data-lh-reduced-motion="true"] .drawing-pad-reset {
+  transition: none;
+}

@@ -1,0 +1,131 @@
+/**
+ * THE NOTIFICATION CHANNEL'S CLIENT HALF (push-architecture S3 + Phase 2):
+ * one EventSource per window fanned out through the hub.
+ * Initial open NEVER triggers a redundant resync storm; reconnects resync on
+ * gaps (`resync-required`), server restarts (`ready.epoch` change), or legacy
+ * sources lacking `ready`.
+ */
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { createNotifyHub, wireSource, type NotifySource } from "../components/server-events.tsx";
+
+function fakeSource() {
+	const events = new Map<string, Set<(data: string) => void>>();
+	const opens = new Set<() => void>();
+	const src: NotifySource & {
+		push(name: string, payload: unknown): void;
+		open(): void;
+		closed: boolean;
+	} = {
+		closed: false,
+		close() {
+			this.closed = true;
+		},
+		onOpen(cb) {
+			opens.add(cb);
+		},
+		onEvent(name, cb) {
+			const set = events.get(name) ?? new Set();
+			events.set(name, set);
+			set.add(cb);
+		},
+		push(name, payload) {
+			for (const cb of events.get(name) ?? []) cb(JSON.stringify(payload));
+		},
+		open() {
+			for (const cb of opens) cb();
+		},
+	};
+	return src;
+}
+
+describe("notify hub + wireSource (the client channel wiring)", () => {
+	it("a named frame dispatches to the right subscriber with the parsed payload", () => {
+		const hub = createNotifyHub();
+		const src = fakeSource();
+		wireSource(src, hub);
+		const got: string[] = [];
+		hub.subscribe("turn-started", (p) => got.push(p.chatId));
+		hub.subscribe("turn-settled", (p) => got.push(`settled:${p.chatId}`));
+		src.push("turn-started", { chatId: "chat_wire" });
+		src.push("turn-settled", { chatId: "chat_wire" });
+		src.push("jobs-changed", { chatId: "chat_wire" });
+		assert.deepEqual(got, ["chat_wire", "settled:chat_wire"]);
+	});
+
+	it("initial open does NOT fire resync; reconnects without ready fire resync", () => {
+		const hub = createNotifyHub();
+		const src = fakeSource();
+		wireSource(src, hub);
+		let resyncs = 0;
+		hub.onResync(() => resyncs++);
+		src.open();
+		assert.equal(resyncs, 0, "initial boot connect must not double-fetch");
+		src.open();
+		assert.equal(resyncs, 1, "subsequent reconnect fires resync");
+	});
+
+	it("ready protocol skips resync on clean same-epoch reconnect, fires on epoch change or gap", () => {
+		const hub = createNotifyHub();
+		const src = fakeSource();
+		wireSource(src, hub);
+		let resyncs = 0;
+		hub.onResync(() => resyncs++);
+
+		src.open();
+		src.push("ready", { epoch: "ep_1", seq: 10 });
+		assert.equal(resyncs, 0);
+
+		// Clean reconnect in same epoch (missed events replayed via Last-Event-ID)
+		src.open();
+		src.push("ready", { epoch: "ep_1", seq: 12 });
+		assert.equal(resyncs, 0);
+
+		// Gap reconnect: server sends resync-required
+		src.push("resync-required", { reason: "gap", epoch: "ep_1" });
+		assert.equal(resyncs, 1);
+
+		// Server restart: epoch changed
+		src.open();
+		src.push("ready", { epoch: "ep_2", seq: 0 });
+		assert.equal(resyncs, 2);
+	});
+
+	it("a throwing handler never breaks its neighbors (the bus's isolation law)", () => {
+		const hub = createNotifyHub();
+		const src = fakeSource();
+		wireSource(src, hub);
+		hub.subscribe("chats-changed", () => {
+			throw new Error("handler bug");
+		});
+		const got: number[] = [];
+		hub.subscribe("chats-changed", () => got.push(1));
+		src.push("chats-changed", {});
+		assert.deepEqual(got, [1]);
+	});
+
+	it("an unparseable frame is dropped loudly, never half-fired", () => {
+		const hub = createNotifyHub();
+		const src = fakeSource();
+		wireSource(src, hub);
+		let calls = 0;
+		hub.subscribe("activity-changed", () => calls++);
+		hub.dispatch("activity-changed", "{not json");
+		assert.equal(calls, 0);
+	});
+
+	it("unsubscribe stops delivery; close() (the disconnect) is wired through", () => {
+		const hub = createNotifyHub();
+		const src = fakeSource();
+		const disconnect = wireSource(src, hub);
+		let calls = 0;
+		const off = hub.subscribe("chats-changed", () => calls++);
+		src.push("chats-changed", {});
+		off();
+		src.push("chats-changed", {});
+		assert.equal(calls, 1);
+		assert.equal(src.closed, false, "connected until the provider unmounts");
+		disconnect();
+		assert.equal(src.closed, true, "the effect's cleanup closes the source");
+	});
+});

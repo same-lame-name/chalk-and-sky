@@ -1,0 +1,17 @@
+{
+  "apiVersion": 1,
+  "id": "rich-code-blocks",
+  "name": "Rich code blocks",
+  "version": "0.1.0",
+  "minAppVersion": "0.4.1",
+  "category": "instrument",
+  "description": "Static chemical structures, musical notation and technical diagrams from SMILES, ABC and TikZ code blocks.",
+  "main": "main.js",
+  "backend": "backend.cjs",
+  "styles": "styles.css",
+  "codeBlocks": [
+    { "language": "smiles", "slot": "diagram", "band": "compact", "sizing": "fixed-band", "label": "Molecule", "pendingLabel": "Drawing molecule…", "wrapperClassName": "rich-code-blocks rich-code-blocks--rendered", "plateToggle": true },
+    { "language": "abc", "slot": "score", "band": "compact", "sizing": "min-band", "label": "Score", "pendingLabel": "Notating score…", "wrapperClassName": "rich-code-blocks rich-code-blocks--rendered", "plateToggle": true },
+    { "language": "tikz", "slot": "diagram", "band": "standard", "sizing": "fixed-band", "label": "Diagram", "pendingLabel": "Sketching diagram…", "wrapperClassName": "rich-code-blocks rich-code-blocks--rendered", "plateToggle": true }
+  ]
+}

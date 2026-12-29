@@ -1,0 +1,145 @@
+"use client";
+
+import { ChevronRight } from "lucide-react";
+import type { ArtifactPartProps, LhViewPart } from "@/src/core";
+import { SubmittedImages, type SubmittedImageInput } from "@/components/submitted-images";
+
+/**
+ * The generic tool-call card (sources v1, 2026-09-19): a quiet, collapsed
+ * one-liner per synchronous tool call — the tool name plus the headline
+ * argument — expandable to the full input and output. The user's spec:
+ * "at least the tool name; for read, the file name; everything collapsed
+ * by default; not distracting — background stuff." Unregistered tools
+ * still render nothing (chat.tsx's registry default); this card is only
+ * for the learner-filesystem set (read/ls/find/grep) where the call IS
+ * worth a trace in the transcript.
+ */
+
+type ToolCallPart = ArtifactPartProps["part"] & Pick<LhViewPart, "errorText" | "result">;
+
+/** The collapsed headline argument per tool: path for read/ls/show_image, pattern for
+ *  find/grep — shown as given, never resolved (the absolute path lands in
+ *  the expanded view when present in the output). */
+function headlineArg(tool: string, input: unknown): string {
+	const inp = (input ?? {}) as Record<string, unknown>;
+	if (tool === "read" || tool === "ls" || tool === "show_image") {
+		const p = typeof inp.path === "string" && inp.path.length > 0 ? inp.path : "~";
+		return p;
+	}
+	if (typeof inp.pattern === "string") return inp.pattern;
+	// list_propositions: the session id is the call's subject — the
+	// collapsed line reads "list_propositions chat_…". Shown as given
+	// (the id is exactly what list_sessions reported to the model).
+	if (tool === "list_propositions" && typeof inp.session === "string" && inp.session.length > 0) {
+		return inp.session;
+	}
+	return "";
+}
+
+/** Extract persisted image blocks from a `read` toolResult for inline preview
+ *  using the host's existing `<SubmittedImages />` component (#1498). */
+function extractReadImages(tool: string, result: LhViewPart["result"]): SubmittedImageInput[] {
+	if (tool !== "read" || !result || !Array.isArray(result.content)) return [];
+	const images: SubmittedImageInput[] = [];
+	for (const block of result.content) {
+		if (!block || typeof block !== "object" || block.type !== "image") continue;
+		const img = block as { type: "image"; data?: unknown; mimeType?: unknown; blobId?: unknown; width?: unknown; height?: unknown };
+		if (typeof img.mimeType !== "string" || !img.mimeType.startsWith("image/")) continue;
+		const hasData = typeof img.data === "string" && img.data.length > 0;
+		const hasBlob = typeof img.blobId === "string" && img.blobId.length > 0;
+		if (!hasData && !hasBlob) continue;
+		images.push({
+			type: "image",
+			data: hasData ? (img.data as string) : "",
+			mimeType: img.mimeType,
+			...(hasBlob ? { blobId: img.blobId as string } : {}),
+			...(typeof img.width === "number" ? { width: img.width } : {}),
+			...(typeof img.height === "number" ? { height: img.height } : {}),
+		});
+	}
+	return images;
+}
+
+/** Render a tool result body: plain strings verbatim, image-bearing read
+ *  results show their text + an attachment note. */
+function outputText(output: unknown): string | null {
+	if (output == null) return null;
+	if (typeof output === "string") return output;
+	if (typeof output === "object" && "text" in (output as Record<string, unknown>)) {
+		const o = output as { text?: unknown; images?: unknown[] };
+		const text = typeof o.text === "string" ? o.text : null;
+		const n = Array.isArray(o.images) ? o.images.length : 0;
+		return n > 0 ? `${text ?? ""}\n[${n} image${n > 1 ? "s" : ""} attached to the model]`.trim() : text;
+	}
+	try {
+		return JSON.stringify(output, null, 2);
+	} catch {
+		return String(output);
+	}
+}
+
+export function ToolCallCard({ part }: ArtifactPartProps) {
+	const p = part as ToolCallPart;
+	const tool = p.type.replace(/^tool-/, "");
+	const arg = headlineArg(tool, p.input);
+	const out = outputText(p.output);
+	const readImages = extractReadImages(tool, p.result);
+	const failed = p.state === "output-error" || typeof p.errorText === "string";
+	return (
+		<details
+			data-testid="tool-call-card"
+			data-tool={tool}
+			className="group my-1 w-full max-w-2xl select-none"
+		>
+			<summary className="flex cursor-pointer list-none items-center gap-2 text-xs text-muted-foreground [&::-webkit-details-marker]:hidden">
+				<span className={`font-medium ${failed ? "text-error" : ""}`}>
+					{tool}
+				</span>
+				{arg && <span className="truncate">{arg}</span>}
+				<ChevronRight className="size-3 shrink-0 opacity-50 transition-transform group-open:rotate-90" />
+			</summary>
+			<div className="mt-2 space-y-2 rounded-xl border bg-card p-3 text-xs">
+				{p.input != null && (
+					<div>
+						<div className="mb-1 font-medium text-muted-foreground">
+							Input
+						</div>
+						<pre className="max-h-32 overflow-auto whitespace-pre-wrap break-all font-mono text-xs leading-relaxed">
+							{JSON.stringify(p.input, null, 2)}
+						</pre>
+					</div>
+				)}
+				{typeof p.errorText === "string" ? (
+					<div>
+						<div className="mb-1 font-medium text-muted-foreground">
+							Error
+						</div>
+						<pre className="whitespace-pre-wrap break-all font-mono text-xs text-error">
+							{p.errorText}
+						</pre>
+					</div>
+				) : out != null || readImages.length > 0 ? (
+					<div>
+						<div className="mb-1 font-medium text-muted-foreground">
+							Output
+						</div>
+						{out != null && (
+							<pre className="max-h-64 overflow-auto whitespace-pre-wrap break-all font-mono text-xs leading-relaxed">
+								{out}
+							</pre>
+						)}
+						{readImages.length > 0 && (
+							<div className="mt-2" data-testid="tool-call-read-images">
+								<SubmittedImages images={readImages} />
+							</div>
+						)}
+					</div>
+				) : (
+					p.state !== "output-available" && (
+						<div className="text-muted-foreground italic">running…</div>
+					)
+				)}
+			</div>
+		</details>
+	);
+}
