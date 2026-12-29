@@ -71,3 +71,12 @@ We already ran a 7-track forensic rumination, a Chief Weave synthesis, **and an 
   - At the end of each Wave, give me a concise **Wave Sign-Off Report**: what shipped, exact gate numbers (tests/lint/typecheck/LOC/cycles/SLOs), any on-ground judgment calls or deviations you made (and why), and readiness for the next Wave.
 
 **First step:** Read `docs/ruminations/polish-beta-1-sota-master-plan.md` and `docs/ruminations/confidence-expectations-and-metrics.md`, verify `git status` and the current `W0` baseline files, lay out your concrete **Wave 0** execution checklist, and begin implementing Wave 0 (`W0-A`, `W0-B`, `W0-C`).
+
+## **6. Budget, Checkpoints & Operator Stop Protocol (STRICT)**
+
+- **Branch & Per-Stream Checkpoints:** Work strictly on branch `beta1-sota-hardening`. Implement **one stream at a time** (`W0-A`, then `W0-B`, then `W0-C`, etc. — do NOT chain multiple streams without checking in).
+- **End-of-Stream Checkpoint (Mandatory Before Moving On):**
+    1. Run targeted tests for touched files + `npm run typecheck` + `npm run lint` (never dump full `npm test` logs into context during iteration; run full `npm test > .tmp-test.log 2>&1` only once at each Wave Merge Gate and print only summary/failures).
+    2. Update `docs/ruminations/execution-progress.md` with: completed stream, commit hash, verified gate metrics, any on-ground decisions, and exact next stream.
+    3. Create one clean commit per completed stream (`git commit -m "hardening(W0-A): ..."`).
+    4. **STOP and hand control back to me** with a 5-line checkpoint summary so I can check my remaining credit budget before authorizing the next stream.
